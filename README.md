@@ -1,0 +1,97 @@
+# LineageOS 24.2 for the Lenovo Tab M9 (TB310FU)
+
+![LineageOS](https://img.shields.io/badge/LineageOS-24.2_(Android_17)-167C80)
+![Status](https://img.shields.io/badge/status-in_development-orange)
+![Latest build](https://img.shields.io/badge/latest_build-none_yet-lightgrey)
+![License](https://img.shields.io/badge/license-Apache_2.0-blue)
+
+Unofficial **LineageOS 24.2** (Android 17) for the **Lenovo Tab M9, Wi-Fi (TB310FU, board
+`t6100a_wifi`, MediaTek MT8786 / mt6768)**, built as a real tablet ROM: Wi-Fi only, tablet
+features, portrait, density 200.
+
+The recovery is OrangeFox, from the companion repository
+[android_device_lenovo_tb310fu-ofox](https://github.com/loque036/android_device_lenovo_tb310fu-ofox).
+
+> **Made by an AI.** The device tree, build scripts and docs in this repository were written by
+> **Claude** (Anthropic's AI model, working through Claude Code). [@loque036](https://github.com/loque036)
+> owns the project and the tablet, decides what to work on and tests the builds on the device.
+> Review it before you rely on it, as you would any other unofficial ROM.
+
+## How it is built
+
+Only the **system image** is built. `system_ext` and `product` live inside it, and it is ext4
+(the stock 4.19 kernel has no erofs), like a GSI. Everything else stays stock on the tablet:
+
+| Part | Source |
+|---|---|
+| system (+ system_ext, product) | this tree: `lineage_tb310fu` |
+| vendor, odm, kernel, TEE, firmware | Lenovo stock (Android 12, VNDK 31) |
+| boot (recovery-as-boot) | OrangeFox from the companion repository |
+
+The product builds on LineageOS's GSI base (`device/generic/common/gsi_arm64.mk`, which brings
+the VNDK 31 APEX the Android 12 vendor needs) plus LineageOS's Wi-Fi only tablet config
+(`common_full_tablet_wifionly.mk`). On top of that the device tree adds what makes it this tablet:
+tablet features, the stock vendor's telephony feature hidden (it declares GSM on a Wi-Fi only
+device), mt6768 CPU tuning and density 200. The stock vendor's own display and power overlays
+keep applying.
+
+Keeping the stock vendor and boot means decryption, the TEE and the recovery keep working exactly
+as tested, and going back only takes reflashing a system image.
+
+## The device
+
+| | |
+|---|---|
+| Model | Lenovo Tab M9 Wi-Fi, TB310FU (board `t6100a_wifi`) |
+| SoC | MediaTek MT8786 (platform `mt6768`), 2× A75 + 6× A55, about 3 GB RAM |
+| Screen | 800×1340, native portrait, density 200 |
+| Launched with | Android 12 (API 31); stock kernel 4.19.191 (no erofs) |
+| Partitions | Virtual A/B with dynamic partitions (`super`, 8 GiB); no recovery partition |
+| Encryption | FBE v2 + metadata encryption; Microtrust "beanpod" TEE |
+
+## Status
+
+No build yet: the first one is being built.
+
+| | |
+|---|---|
+| Builds | ⏳ |
+| Boots | ⏳ |
+| GApps | planned: built in (MindTheGapps) for the release builds, alongside a vanilla variant |
+
+## Repository layout
+
+| Path | What |
+|---|---|
+| `device/tb310fu/` | the device tree, copied to `device/lenovo/tb310fu` |
+| `local_manifests/tb310fu.xml` | extra projects: `hardware/mediatek`, `device/mediatek/sepolicy_vndr` |
+| `scripts/` | sync, local-fix and build scripts (run in a Docker container) |
+| `overlay/fixNNN.py` | numbered, idempotent fixes to the LineageOS tree, listed in [docs/FIXES.md](docs/FIXES.md) |
+
+## Building
+
+In a `lineage-24.2` checkout, with the local manifest synced:
+
+```bash
+mkdir -p device/lenovo && cp -r <this repo>/device/tb310fu device/lenovo/tb310fu
+source build/envsetup.sh
+breakfast tb310fu userdebug
+m systemimage
+```
+
+The scripts in `scripts/` do the same inside a container, with the tree at `/src` and this
+repository at `/jobs/tb310fu/los`.
+
+## Flashing
+
+Not ready yet. The steps will be written here once a build has been tested on the tablet.
+
+## Credits
+
+- The LineageOS Project and AOSP
+- Lenovo and MediaTek for the stock vendor
+- The OrangeFox Recovery Project
+
+## License
+
+Apache 2.0, see [LICENSE](LICENSE).

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Lenovo Tab M9 (TB310FU) is Wi-Fi only; the stock vendor still ships
+     android.hardware.telephony.gsm.xml. -->
+<permissions>
+    <unavailable-feature name="android.hardware.telephony" />
+    <unavailable-feature name="android.hardware.telephony.gsm" />
+</permissions>

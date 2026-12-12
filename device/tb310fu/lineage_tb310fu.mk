@@ -1,0 +1,33 @@
+#
+# Lenovo Tab M9 (TB310FU): LineageOS system build for the stock vendor
+#
+# SPDX-License-Identifier: Apache-2.0
+#
+# Only the system image is built (system_ext and product live inside it, ext4, like a GSI).
+# The stock Lenovo vendor, kernel, TEE and the OrangeFox boot image stay on the tablet.
+
+# System-only base: generic system, VNDK APEXes for the Android 12 (VNDK 31) vendor
+$(call inherit-product, device/generic/common/gsi_arm64.mk)
+
+# Wi-Fi only: no telephony base
+$(call inherit-product, $(SRC_TARGET_DIR)/product/full_base.mk)
+
+# LineageOS: full tablet, Wi-Fi only
+$(call inherit-product, vendor/lineage/config/common_full_tablet_wifionly.mk)
+
+# Device
+$(call inherit-product, device/lenovo/tb310fu/device.mk)
+
+# Build the system image with Make (LineageOS packages), not the Soong-defined GSI image
+USE_SOONG_DEFINED_SYSTEM_IMAGE := false
+PRODUCT_SOONG_DEFINED_SYSTEM_IMAGE :=
+PRODUCT_USE_DYNAMIC_PARTITION_SIZE := true
+PRODUCT_ENFORCE_ARTIFACT_PATH_REQUIREMENTS :=
+TARGET_NO_KERNEL_OVERRIDE := true
+
+PRODUCT_NAME := lineage_tb310fu
+PRODUCT_DEVICE := tb310fu
+PRODUCT_BRAND := Lenovo
+PRODUCT_MODEL := TB310FU
+PRODUCT_MANUFACTURER := LENOVO
+PRODUCT_CHARACTERISTICS := tablet
