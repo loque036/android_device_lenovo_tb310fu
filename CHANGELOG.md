@@ -8,5 +8,7 @@ that fixed them.
 
 - First device tree: system-only `lineage_tb310fu` on the GSI base, Wi-Fi only tablet config,
   tablet features, telephony feature hidden, mt6768 CPU tuning, density 200.
+- Set `BUILDING_LINEAGE_GSI` so AOSP's `aosp_system_image` (which needs AOSP Calendar, not in
+  LineageOS) stays disabled; run01 stopped in Soong analysis on it.
 
-Not tested yet: nothing has been built.
+Not tested yet: nothing has been built successfully yet.

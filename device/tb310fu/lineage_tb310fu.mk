@@ -25,6 +25,11 @@ PRODUCT_USE_DYNAMIC_PARTITION_SIZE := true
 PRODUCT_ENFORCE_ARTIFACT_PATH_REQUIREMENTS :=
 TARGET_NO_KERNEL_OVERRIDE := true
 
+# Count as a LineageOS GSI-style build: otherwise build/make/target/product/gsi/Android.bp
+# enables aosp_system_image, which depends on AOSP's "Calendar" (LineageOS ships Etar) and
+# stops Soong analysis (run01). gsi_release.mk only sets this for lineage_gsi_* products.
+BUILDING_LINEAGE_GSI := true
+
 PRODUCT_NAME := lineage_tb310fu
 PRODUCT_DEVICE := tb310fu
 PRODUCT_BRAND := Lenovo
