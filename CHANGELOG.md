@@ -14,3 +14,5 @@ that fixed them.
 
 - fix 1: `com.android.virt` APEX payload is ext4 (the kernel has no erofs), so apexd bootstrap
   no longer fails. Tested in run03.
+- fix 2: blkio cgroup controller is optional (the kernel has none), so cgroup setup and
+  service start no longer fail. Tested in run03.

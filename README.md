@@ -63,6 +63,7 @@ kernel is older than Android 17 expects, so the fixes so far teach the system to
 Boot progress (details in [docs/FIXES.md](docs/FIXES.md)):
 
 - ✅ fix 1: APEX bootstrap (no erofs in the kernel)
+- ✅ fix 2: cgroup setup (no blkio in the kernel)
 <!-- fixes -->
 
 ## Repository layout
