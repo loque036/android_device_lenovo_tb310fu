@@ -66,6 +66,7 @@ Boot progress (details in [docs/FIXES.md](docs/FIXES.md)):
 - ✅ fix 2: cgroup setup (no blkio in the kernel)
 - ✅ fix 3: network BPF loader kernel-version gate
 - ⏳ fix 4: platform BPF loader (no ring buffers in the kernel)
+- ⏳ fix 5: netd traffic stats on kernel 4.19
 <!-- fixes -->
 
 ## Repository layout

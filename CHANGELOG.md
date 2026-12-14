@@ -20,3 +20,5 @@ that fixed them.
   boot. Tested in run03.
 - fix 4: the platform BPF loader no longer panics on the ring buffer test program (needs kernel
   5.8+). Not tested yet (build 4); skipping it on the tablet by hand let both BPF loaders finish.
+- fix 5: netd's traffic stats BPF programs load on kernel 4.19 again, so the netd self-test no
+  longer aborts. Not tested yet (build 4).
