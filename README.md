@@ -56,8 +56,8 @@ kernel is older than Android 17 expects, so the fixes so far teach the system to
 
 | | |
 |---|---|
-| Builds | ✅ run02 to run05 build |
-| Boots | ❌ not yet: run05 reaches the boot animation, then system_server restarts in a loop |
+| Builds | ✅ run02 to run06 build |
+| Boots | ✅ run06 boots to the setup wizard (Wi-Fi on, /data encrypted); device testing in progress |
 | GApps | planned: built in (MindTheGapps) for the release builds, alongside a vanilla variant |
 
 Boot progress (details in [docs/FIXES.md](docs/FIXES.md)):
@@ -68,7 +68,7 @@ Boot progress (details in [docs/FIXES.md](docs/FIXES.md)):
 - ✅ fix 4: platform BPF loader (no ring buffers in the kernel)
 - ✅ fix 5: netd traffic stats on kernel 4.19
 - ✅ fix 6: system_server local network access listener (no ring buffers in the kernel)
-- ⏳ fix 7: system_server loopback access metrics (no ring buffers in the kernel)
+- ✅ fix 7: system_server loopback access metrics (no ring buffers in the kernel)
 <!-- fixes -->
 
 ## Repository layout

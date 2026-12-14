@@ -25,4 +25,5 @@ that fixed them.
 - fix 6: system_server only starts the local network access listener when its BPF ring buffer
   exists, so it no longer aborts on kernel 4.19. Tested in run05.
 - fix 7: the loopback access metrics poller opens its BPF ring buffer without aborting, so
-  system_server no longer aborts on kernel 4.19. Not tested yet (build 6).
+  system_server no longer aborts on kernel 4.19. Tested in run06: first full boot, to the setup
+  wizard.
