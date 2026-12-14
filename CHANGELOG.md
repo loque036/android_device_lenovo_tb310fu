@@ -18,3 +18,5 @@ that fixed them.
   service start no longer fail. Tested in run03.
 - fix 3: the network BPF loader and netd only warn about the old kernel instead of stopping the
   boot. Tested in run03.
+- fix 4: the platform BPF loader no longer panics on the ring buffer test program (needs kernel
+  5.8+). Not tested yet (build 4); skipping it on the tablet by hand let both BPF loaders finish.
