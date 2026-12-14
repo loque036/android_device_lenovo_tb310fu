@@ -16,3 +16,5 @@ that fixed them.
   no longer fails. Tested in run03.
 - fix 2: blkio cgroup controller is optional (the kernel has none), so cgroup setup and
   service start no longer fail. Tested in run03.
+- fix 3: the network BPF loader and netd only warn about the old kernel instead of stopping the
+  boot. Tested in run03.

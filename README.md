@@ -64,6 +64,7 @@ Boot progress (details in [docs/FIXES.md](docs/FIXES.md)):
 
 - ✅ fix 1: APEX bootstrap (no erofs in the kernel)
 - ✅ fix 2: cgroup setup (no blkio in the kernel)
+- ✅ fix 3: network BPF loader kernel-version gate
 <!-- fixes -->
 
 ## Repository layout
