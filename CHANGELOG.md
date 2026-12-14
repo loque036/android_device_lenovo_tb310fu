@@ -11,4 +11,6 @@ that fixed them.
 - Set `BUILDING_LINEAGE_GSI` so AOSP's `aosp_system_image` (which needs AOSP Calendar, not in
   LineageOS) stays disabled; run01 stopped in Soong analysis on it.
 
-Not tested yet: nothing has been built successfully yet.
+
+- fix 1: `com.android.virt` APEX payload is ext4 (the kernel has no erofs), so apexd bootstrap
+  no longer fails. Tested in run03.

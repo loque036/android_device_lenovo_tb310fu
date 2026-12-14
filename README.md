@@ -51,13 +51,19 @@ as tested, and going back only takes reflashing a system image.
 
 ## Status
 
-No build yet: the first one is being built.
+Bring-up in progress: the system image builds, and each boot gets further. The stock 4.19
+kernel is older than Android 17 expects, so the fixes so far teach the system to live with it.
 
 | | |
 |---|---|
-| Builds | ⏳ |
-| Boots | ⏳ |
+| Builds | ✅ run02 and run03 build |
+| Boots | ❌ not yet: bootloops, each fix moves the failure later in the boot |
 | GApps | planned: built in (MindTheGapps) for the release builds, alongside a vanilla variant |
+
+Boot progress (details in [docs/FIXES.md](docs/FIXES.md)):
+
+- ✅ fix 1: APEX bootstrap (no erofs in the kernel)
+<!-- fixes -->
 
 ## Repository layout
 
