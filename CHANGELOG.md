@@ -23,4 +23,6 @@ that fixed them.
 - fix 5: netd's traffic stats BPF programs load on kernel 4.19 again, so the netd self-test no
   longer aborts. Tested in run04: the boot reaches the LineageOS boot animation.
 - fix 6: system_server only starts the local network access listener when its BPF ring buffer
-  exists, so it no longer aborts on kernel 4.19. Not tested yet (build 5).
+  exists, so it no longer aborts on kernel 4.19. Tested in run05.
+- fix 7: the loopback access metrics poller opens its BPF ring buffer without aborting, so
+  system_server no longer aborts on kernel 4.19. Not tested yet (build 6).
