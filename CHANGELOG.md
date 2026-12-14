@@ -19,6 +19,8 @@ that fixed them.
 - fix 3: the network BPF loader and netd only warn about the old kernel instead of stopping the
   boot. Tested in run03.
 - fix 4: the platform BPF loader no longer panics on the ring buffer test program (needs kernel
-  5.8+). Not tested yet (build 4); skipping it on the tablet by hand let both BPF loaders finish.
+  5.8+). Tested in run04.
 - fix 5: netd's traffic stats BPF programs load on kernel 4.19 again, so the netd self-test no
-  longer aborts. Not tested yet (build 4).
+  longer aborts. Tested in run04: the boot reaches the LineageOS boot animation.
+- fix 6: system_server only starts the local network access listener when its BPF ring buffer
+  exists, so it no longer aborts on kernel 4.19. Not tested yet (build 5).

@@ -56,8 +56,8 @@ kernel is older than Android 17 expects, so the fixes so far teach the system to
 
 | | |
 |---|---|
-| Builds | ✅ run02 and run03 build |
-| Boots | ❌ not yet: bootloops, each fix moves the failure later in the boot |
+| Builds | ✅ run02 to run04 build |
+| Boots | ❌ not yet: run04 reaches the boot animation, then system_server restarts in a loop |
 | GApps | planned: built in (MindTheGapps) for the release builds, alongside a vanilla variant |
 
 Boot progress (details in [docs/FIXES.md](docs/FIXES.md)):
@@ -65,8 +65,9 @@ Boot progress (details in [docs/FIXES.md](docs/FIXES.md)):
 - ✅ fix 1: APEX bootstrap (no erofs in the kernel)
 - ✅ fix 2: cgroup setup (no blkio in the kernel)
 - ✅ fix 3: network BPF loader kernel-version gate
-- ⏳ fix 4: platform BPF loader (no ring buffers in the kernel)
-- ⏳ fix 5: netd traffic stats on kernel 4.19
+- ✅ fix 4: platform BPF loader (no ring buffers in the kernel)
+- ✅ fix 5: netd traffic stats on kernel 4.19
+- ⏳ fix 6: system_server local network access listener (no ring buffers in the kernel)
 <!-- fixes -->
 
 ## Repository layout
