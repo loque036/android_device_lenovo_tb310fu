@@ -60,7 +60,24 @@ kernel is older than Android 17 expects, so the fixes so far teach the system to
 | Boots | ✅ run06 boots to the setup wizard (Wi-Fi on, /data encrypted); device testing in progress |
 | GApps | planned: built in (MindTheGapps) for the release builds, alongside a vanilla variant |
 
-Boot progress (details in [docs/FIXES.md](docs/FIXES.md)):
+What works on run06, tested on the tablet:
+
+| Area | State |
+|---|---|
+| Boot, setup wizard, launcher | ✅ boots in about 100 s |
+| Display, touch, GPU (Mali-G52) | ✅ |
+| Wi-Fi | ✅ connects, scans |
+| Bluetooth | ⚠️ phones pair; headphones and speakers fail to connect (fix 9, build 7) |
+| Wi-Fi hotspot | ❌ switches itself off right away (fix 8, build 7) |
+| USB tethering | ❌ fails the same way as the hotspot (fix 8, build 7) |
+| Cameras | ✅ both work with Aperture; stock ships Google Camera Go, so pictures look different from stock (compared in daylight next) |
+| Sensors | ✅ accelerometer, light, orientation |
+| Audio | ✅ speaker |
+| Encryption | ✅ FBE + metadata encryption; SELinux enforcing |
+| USB file transfer (MTP) | ✅ the tablet offers MTP |
+| Deep sleep | ⏳ not measured yet |
+
+Fixes so far (details in [docs/FIXES.md](docs/FIXES.md)):
 
 - ✅ fix 1: APEX bootstrap (no erofs in the kernel)
 - ✅ fix 2: cgroup setup (no blkio in the kernel)
@@ -71,6 +88,7 @@ Boot progress (details in [docs/FIXES.md](docs/FIXES.md)):
 - ✅ fix 7: system_server loopback access metrics (no ring buffers in the kernel)
 - ⏳ fix 8: Wi-Fi hotspot and USB tethering (no close_range in the kernel)
 - ⏳ fix 9: Bluetooth audio (A2DP, AVRCP, HFP profiles declared)
+- ⏳ fix 10: "Lenovo Tab M9" as the device name
 <!-- fixes -->
 
 ## Repository layout

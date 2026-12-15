@@ -32,3 +32,5 @@ that fixed them.
   yet (build 7).
 - fix 9: the Bluetooth audio profiles (A2DP, AVRCP, HFP) and the other stock profiles are
   declared, so Bluetooth headphones and speakers can connect. Not tested yet (build 7).
+- fix 10: the default device name (Settings > About, Bluetooth name) is "Lenovo Tab M9". The
+  model number stays TB310FU. Not tested yet (build 7).
