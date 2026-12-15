@@ -30,3 +30,5 @@ that fixed them.
 - fix 8: processes started with posix_spawn and POSIX_SPAWN_CLOEXEC_DEFAULT work on kernels
   without close_range, so tethering starts dnsmasq and the Wi-Fi hotspot stays on. Not tested
   yet (build 7).
+- fix 9: the Bluetooth audio profiles (A2DP, AVRCP, HFP) and the other stock profiles are
+  declared, so Bluetooth headphones and speakers can connect. Not tested yet (build 7).

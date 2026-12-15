@@ -1,7 +1,8 @@
 # Fixes
 
 Numbered, idempotent changes to the LineageOS tree (`overlay/fixNNN.py`), applied by
-`scripts/tb310fu-los24-local.sh` before every build.
+`scripts/tb310fu-los24-local.sh` before every build. Fixes marked "device tree" are changes in
+`device/tb310fu/` instead of a script.
 
 | Fix | What | Why | Result |
 |---|---|---|---|
@@ -13,3 +14,4 @@ Numbered, idempotent changes to the LineageOS tree (`overlay/fixNNN.py`), applie
 | 6 | Only start the local network access listener when its BPF ring buffer exists | ConnectivityService opens the `local_net_note_op` ring buffer with a constructor that aborts on error; 4.19 has no ring buffers, so system_server aborted every ~5 s on the boot animation | ✅ run05: system_server gets past it (Wi-Fi and system UI start) |
 | 7 | Open the loopback access ring buffer without aborting | Android 17's `LoopbackEventHandler` opens `loopback_access` with the same aborting constructor; system_server aborted right after fix 6's listener | ✅ run06: boot completes in ~100 s and reaches the setup wizard |
 | 8 | Fall back when `close_range()` is missing in bionic's `posix_spawn` | `POSIX_SPAWN_CLOEXEC_DEFAULT` uses `close_range` (kernel 5.9+), so on 4.19 the child exits before exec. netd starts `dnsmasq` this way: tethering failed with "Failed to send update command to dnsmasq (Broken pipe)" and the Wi-Fi hotspot switched itself off right away; USB tethering uses the same path | ⏳ in build 7, not tested yet |
+| 9 | Declare the Bluetooth profiles (device tree: `bluetooth.profile.*.enabled` in `device.mk`) | Android 13+ only starts the profiles a device declares; the Android 12 vendor declares none, so A2DP, AVRCP and HFP were off: phones paired, but headphones and speakers failed to connect. Same list as the stock Android 13 product | ⏳ in build 7, not tested yet |
