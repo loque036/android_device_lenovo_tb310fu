@@ -27,3 +27,6 @@ that fixed them.
 - fix 7: the loopback access metrics poller opens its BPF ring buffer without aborting, so
   system_server no longer aborts on kernel 4.19. Tested in run06: first full boot, to the setup
   wizard.
+- fix 8: processes started with posix_spawn and POSIX_SPAWN_CLOEXEC_DEFAULT work on kernels
+  without close_range, so tethering starts dnsmasq and the Wi-Fi hotspot stays on. Not tested
+  yet (build 7).

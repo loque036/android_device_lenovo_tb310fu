@@ -69,6 +69,7 @@ Boot progress (details in [docs/FIXES.md](docs/FIXES.md)):
 - ✅ fix 5: netd traffic stats on kernel 4.19
 - ✅ fix 6: system_server local network access listener (no ring buffers in the kernel)
 - ✅ fix 7: system_server loopback access metrics (no ring buffers in the kernel)
+- ⏳ fix 8: Wi-Fi hotspot and USB tethering (no close_range in the kernel)
 <!-- fixes -->
 
 ## Repository layout
