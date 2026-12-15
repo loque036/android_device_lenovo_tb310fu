@@ -67,8 +67,8 @@ What works on run07, tested on the tablet:
 | Boot, setup wizard, launcher | ✅ boots in about 100 s |
 | Display, touch, GPU (Mali-G52) | ✅ |
 | Wi-Fi | ✅ connects, scans |
-| Bluetooth | ✅ phones pair; the audio profiles now start (fix 9). Headphones and speakers: hands-on test pending |
-| Wi-Fi hotspot | ✅ stays on (fix 8); connecting another device: hands-on test pending |
+| Bluetooth | ⚠️ phones pair; headphones connect but the sound stays on the speaker (fix 12, build 9) |
+| Wi-Fi hotspot | ✅ stays on, other devices connect (fix 8) |
 | USB tethering | ⏳ fix 8 covers it; not tested yet |
 | Cameras | ✅ both work with Aperture; stock ships Google Camera Go, so pictures look different from stock (compared in daylight next) |
 | Sensors | ✅ accelerometer, light, orientation |
@@ -90,6 +90,7 @@ Fixes so far (details in [docs/FIXES.md](docs/FIXES.md)):
 - ✅ fix 9: Bluetooth audio (A2DP, AVRCP, HFP profiles declared)
 - ❌ fix 10: "Lenovo Tab M9" as the device name (no effect, see fix 11)
 - ⏳ fix 11: "Lenovo Tab M9" as the device name, corrected
+- ⏳ fix 12: Bluetooth audio through the MediaTek vendor HAL
 <!-- fixes -->
 
 ## Repository layout
