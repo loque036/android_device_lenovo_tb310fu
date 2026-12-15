@@ -92,6 +92,7 @@ Fixes so far (details in [docs/FIXES.md](docs/FIXES.md)):
 - ❌ fix 10: "Lenovo Tab M9" as the device name (no effect, see fix 11)
 - ✅ fix 11: "Lenovo Tab M9" as the device name, corrected
 - ⏳ fix 12: Bluetooth audio through the MediaTek vendor HAL
+- ⏳ fix 13: setup wizard welcome title no longer breaks mid-word in portrait
 <!-- fixes -->
 
 ## Repository layout
