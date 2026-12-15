@@ -35,3 +35,6 @@ that fixed them.
   start; connecting headphones still needs a hands-on test.
 - fix 10: the default device name (Settings > About, Bluetooth name) is "Lenovo Tab M9". The
   model number stays TB310FU. Had no effect in run07, see fix 11.
+- fix 11: corrects fix 10. The name overlay is now built into the product partition (it was
+  built for vendor, which is not flashed), and the Bluetooth name is set from a prop file so
+  the space in "Lenovo Tab M9" is kept. Not tested yet (build 8).

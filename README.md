@@ -89,6 +89,7 @@ Fixes so far (details in [docs/FIXES.md](docs/FIXES.md)):
 - ✅ fix 8: Wi-Fi hotspot and USB tethering (no close_range in the kernel)
 - ✅ fix 9: Bluetooth audio (A2DP, AVRCP, HFP profiles declared)
 - ❌ fix 10: "Lenovo Tab M9" as the device name (no effect, see fix 11)
+- ⏳ fix 11: "Lenovo Tab M9" as the device name, corrected
 <!-- fixes -->
 
 ## Repository layout

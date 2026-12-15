@@ -1,0 +1,2 @@
+# Product properties with spaces in the value (fix 11).
+bluetooth.device.default_name=Lenovo Tab M9

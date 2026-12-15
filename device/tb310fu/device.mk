@@ -28,9 +28,10 @@ PRODUCT_PRODUCT_PROPERTIES += \
     bluetooth.profile.pan.panu.enabled=true \
     bluetooth.profile.pbap.server.enabled=true
 
-# Marketing name (fix 10): "Lenovo Tab M9" as the default device name (Settings > About,
-# Bluetooth name). ro.product.model stays TB310FU, the real model number.
-DEVICE_PACKAGE_OVERLAYS += $(DEVICE_PATH)/overlay
-PRODUCT_PRODUCT_PROPERTIES += \
-    bluetooth.device.default_name=Lenovo Tab M9
+# Marketing name (fix 10, corrected by fix 11): "Lenovo Tab M9" as the default device name
+# (Settings > About, Bluetooth name). ro.product.model stays TB310FU, the real model number.
+# fix 11: PRODUCT_PACKAGE_OVERLAYS, not DEVICE_PACKAGE_OVERLAYS (that one builds a vendor RRO,
+# and we only ship system). The Bluetooth name lives in product.prop because make splits
+# PRODUCT_PRODUCT_PROPERTIES on spaces.
+PRODUCT_PACKAGE_OVERLAYS += $(DEVICE_PATH)/overlay
 

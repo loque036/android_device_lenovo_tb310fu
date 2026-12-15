@@ -23,3 +23,6 @@ TARGET_NO_BOOTLOADER := true
 
 # Display: 800x1340 panel, density 200 (also set by the stock vendor)
 TARGET_SCREEN_DENSITY := 200
+
+# fix 11: product props whose values contain spaces
+TARGET_PRODUCT_PROP += $(DEVICE_PATH)/product.prop
