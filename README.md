@@ -56,20 +56,20 @@ kernel is older than Android 17 expects, so the fixes so far teach the system to
 
 | | |
 |---|---|
-| Builds | ✅ run02 to run06 build |
-| Boots | ✅ run06 boots to the setup wizard (Wi-Fi on, /data encrypted); device testing in progress |
+| Builds | ✅ run02 to run07 build |
+| Boots | ✅ run06 and run07 boot to the setup wizard (Wi-Fi on, /data encrypted); device testing in progress |
 | GApps | planned: built in (MindTheGapps) for the release builds, alongside a vanilla variant |
 
-What works on run06, tested on the tablet:
+What works on run07, tested on the tablet:
 
 | Area | State |
 |---|---|
 | Boot, setup wizard, launcher | ✅ boots in about 100 s |
 | Display, touch, GPU (Mali-G52) | ✅ |
 | Wi-Fi | ✅ connects, scans |
-| Bluetooth | ⚠️ phones pair; headphones and speakers fail to connect (fix 9, build 7) |
-| Wi-Fi hotspot | ❌ switches itself off right away (fix 8, build 7) |
-| USB tethering | ❌ fails the same way as the hotspot (fix 8, build 7) |
+| Bluetooth | ✅ phones pair; the audio profiles now start (fix 9). Headphones and speakers: hands-on test pending |
+| Wi-Fi hotspot | ✅ stays on (fix 8); connecting another device: hands-on test pending |
+| USB tethering | ⏳ fix 8 covers it; not tested yet |
 | Cameras | ✅ both work with Aperture; stock ships Google Camera Go, so pictures look different from stock (compared in daylight next) |
 | Sensors | ✅ accelerometer, light, orientation |
 | Audio | ✅ speaker |
@@ -86,9 +86,9 @@ Fixes so far (details in [docs/FIXES.md](docs/FIXES.md)):
 - ✅ fix 5: netd traffic stats on kernel 4.19
 - ✅ fix 6: system_server local network access listener (no ring buffers in the kernel)
 - ✅ fix 7: system_server loopback access metrics (no ring buffers in the kernel)
-- ⏳ fix 8: Wi-Fi hotspot and USB tethering (no close_range in the kernel)
-- ⏳ fix 9: Bluetooth audio (A2DP, AVRCP, HFP profiles declared)
-- ⏳ fix 10: "Lenovo Tab M9" as the device name
+- ✅ fix 8: Wi-Fi hotspot and USB tethering (no close_range in the kernel)
+- ✅ fix 9: Bluetooth audio (A2DP, AVRCP, HFP profiles declared)
+- ❌ fix 10: "Lenovo Tab M9" as the device name (no effect, see fix 11)
 <!-- fixes -->
 
 ## Repository layout

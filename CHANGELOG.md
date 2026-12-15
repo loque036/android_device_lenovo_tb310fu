@@ -28,9 +28,10 @@ that fixed them.
   system_server no longer aborts on kernel 4.19. Tested in run06: first full boot, to the setup
   wizard.
 - fix 8: processes started with posix_spawn and POSIX_SPAWN_CLOEXEC_DEFAULT work on kernels
-  without close_range, so tethering starts dnsmasq and the Wi-Fi hotspot stays on. Not tested
-  yet (build 7).
+  without close_range, so tethering starts dnsmasq and the Wi-Fi hotspot stays on. Tested in
+  run07 (hotspot; USB tethering not tested yet).
 - fix 9: the Bluetooth audio profiles (A2DP, AVRCP, HFP) and the other stock profiles are
-  declared, so Bluetooth headphones and speakers can connect. Not tested yet (build 7).
+  declared, so Bluetooth headphones and speakers can connect. Tested in run07: the profiles
+  start; connecting headphones still needs a hands-on test.
 - fix 10: the default device name (Settings > About, Bluetooth name) is "Lenovo Tab M9". The
-  model number stays TB310FU. Not tested yet (build 7).
+  model number stays TB310FU. Had no effect in run07, see fix 11.
