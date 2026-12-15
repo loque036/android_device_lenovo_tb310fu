@@ -56,11 +56,11 @@ kernel is older than Android 17 expects, so the fixes so far teach the system to
 
 | | |
 |---|---|
-| Builds | ✅ run02 to run07 build |
-| Boots | ✅ run06 and run07 boot to the setup wizard (Wi-Fi on, /data encrypted); device testing in progress |
+| Builds | ✅ run02 to run08 build |
+| Boots | ✅ run06 to run08 boot to the setup wizard (Wi-Fi on, /data encrypted); device testing in progress |
 | GApps | planned: built in (MindTheGapps) for the release builds, alongside a vanilla variant |
 
-What works on run07, tested on the tablet:
+What works on run07 and run08 (run07 plus fix 11), tested on the tablet:
 
 | Area | State |
 |---|---|
@@ -71,6 +71,7 @@ What works on run07, tested on the tablet:
 | Wi-Fi hotspot | ✅ stays on, other devices connect (fix 8) |
 | USB tethering | ⏳ fix 8 covers it; not tested yet |
 | Cameras | ✅ both work with Aperture; stock ships Google Camera Go, so pictures look different from stock (compared in daylight next) |
+| Device name | ✅ "Lenovo Tab M9" in Settings > About and as the Bluetooth name; model stays TB310FU (fix 11, run08) |
 | Sensors | ✅ accelerometer, light, orientation |
 | Audio | ✅ speaker |
 | Encryption | ✅ FBE + metadata encryption; SELinux enforcing |
@@ -89,7 +90,7 @@ Fixes so far (details in [docs/FIXES.md](docs/FIXES.md)):
 - ✅ fix 8: Wi-Fi hotspot and USB tethering (no close_range in the kernel)
 - ✅ fix 9: Bluetooth audio (A2DP, AVRCP, HFP profiles declared)
 - ❌ fix 10: "Lenovo Tab M9" as the device name (no effect, see fix 11)
-- ⏳ fix 11: "Lenovo Tab M9" as the device name, corrected
+- ✅ fix 11: "Lenovo Tab M9" as the device name, corrected
 - ⏳ fix 12: Bluetooth audio through the MediaTek vendor HAL
 <!-- fixes -->
 
