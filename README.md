@@ -97,13 +97,13 @@ Fixes so far (details in [docs/FIXES.md](docs/FIXES.md)):
 - ✅ fix 15: headphone jack detection
 - ⏳ fix 16: "Lenovo Tab M9" as the model too
 - ⏳ fix 17: no compass declared (there is none)
+- ⏳ fix 18: Bluetooth audio no longer goes silent when two audio devices connect at once
 <!-- fixes -->
 
 Known issues (not fixed yet):
 
-- Bluetooth audio is silent when wired headphones are still plugged in and the output is
-  switched to Bluetooth. Android and the Bluetooth stack keep sending audio; unplugging the
-  wired headphones brings the sound back.
+- Bluetooth audio could go silent when two Bluetooth audio devices connected at about the same
+  time (seen with headphones and a speaker reconnecting after boot). Fix 18, not tested yet.
 - Wired headset buttons and the headset mic are not detected: the stock kernel's jack driver
   reports only "headphones inserted" for the headset tested so far. Not yet compared with
   stock or another headset.

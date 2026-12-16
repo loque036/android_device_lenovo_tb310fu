@@ -55,3 +55,6 @@ that fixed them.
   props. Not tested yet.
 - fix 17: the tablet no longer claims a compass. It has no magnetometer, but AOSP's generic
   tablet feature list declared one. Not tested yet.
+- fix 18: Bluetooth audio no longer goes silent when two Bluetooth audio devices connect at
+  about the same time. The Bluetooth stack ignored a failed re-open of the audio channel, kept
+  the device as connected and never answered the start request. Not tested yet.
