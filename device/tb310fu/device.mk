@@ -35,3 +35,10 @@ PRODUCT_PRODUCT_PROPERTIES += \
 # PRODUCT_PRODUCT_PROPERTIES on spaces.
 PRODUCT_PACKAGE_OVERLAYS += $(DEVICE_PATH)/overlay
 
+
+# MP3 playback (fix 14): rank Android's MP3 decoder first. MediaTek's c2.mtk.mp3.decoder,
+# ranked first by the vendor, runs in the vendor Codec2 service, which its seccomp filter
+# kills (SIGSYS) about 2 s into playback, so music stopped after a second. /product/etc is
+# read before /vendor/etc, so this copy replaces the vendor list.
+PRODUCT_COPY_FILES += \
+    $(DEVICE_PATH)/media/media_codecs_c2.xml:$(TARGET_COPY_OUT_PRODUCT)/etc/media_codecs_c2.xml

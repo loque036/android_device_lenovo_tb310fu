@@ -44,3 +44,7 @@ that fixed them.
 - fix 13: the setup wizard's welcome title ("Welcome to LineageOS") no longer breaks mid-word
   in portrait. The wide welcome layout, with the title beside the buttons, is only used from
   840dp wide (landscape). Not tested yet (build 10).
+- fix 14: MP3s play to the end. Music stopped about a second in because MediaTek's MP3
+  decoder, which the vendor ranks first, runs in a vendor service that its seccomp filter kills
+  under Android 17. Android's own MP3 decoder is now ranked first. Not tested in a build yet
+  (build 10).
