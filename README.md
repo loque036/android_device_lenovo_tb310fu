@@ -99,6 +99,15 @@ Fixes so far (details in [docs/FIXES.md](docs/FIXES.md)):
 - ⏳ fix 17: no compass declared (there is none)
 <!-- fixes -->
 
+Known issues (not fixed yet):
+
+- Bluetooth audio is silent when wired headphones are still plugged in and the output is
+  switched to Bluetooth. Android and the Bluetooth stack keep sending audio; unplugging the
+  wired headphones brings the sound back.
+- Wired headset buttons and the headset mic are not detected: the stock kernel's jack driver
+  reports only "headphones inserted" for the headset tested so far. Not yet compared with
+  stock or another headset.
+
 ## Repository layout
 
 | Path | What |
