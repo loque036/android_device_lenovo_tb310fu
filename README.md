@@ -67,7 +67,7 @@ What works on run07 to run11, tested on the tablet:
 | Boot, setup wizard, launcher | ✅ boots in about 100 s |
 | Display, touch, GPU (Mali-G52) | ✅ |
 | Wi-Fi | ✅ connects, scans |
-| Bluetooth | ✅ phones pair; headphones play the sound (fix 12, run09) |
+| Bluetooth | ✅ phones pair; headphones and speakers play the sound, also right after pairing (fix 12, run09, run11). Once, during a full test run, a connected headset gave no sound; not reproduced since |
 | Wi-Fi hotspot | ✅ stays on, other devices connect (fix 8) |
 | USB tethering | ⏳ fix 8 covers it; not tested yet |
 | Cameras | ✅ both work with Aperture; stock ships Google Camera Go, so pictures look different from stock (compared in daylight next) |
