@@ -40,7 +40,7 @@ that fixed them.
   the space in "Lenovo Tab M9" is kept. Tested in run08.
 - fix 12: Bluetooth headphones and speakers play the sound. The Bluetooth stack now talks to
   MediaTek's vendor Bluetooth audio HAL, through LineageOS's MediaTek adapter, instead of the
-  AOSP one the vendor audio output does not listen to. Not tested yet (build 9).
+  AOSP one the vendor audio output does not listen to. Tested in run09.
 - fix 13: the setup wizard's welcome title ("Welcome to LineageOS") no longer breaks mid-word
   in portrait. The wide welcome layout, with the title beside the buttons, is only used from
   840dp wide (landscape). Not tested yet (build 10).

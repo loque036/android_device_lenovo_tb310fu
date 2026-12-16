@@ -56,18 +56,18 @@ kernel is older than Android 17 expects, so the fixes so far teach the system to
 
 | | |
 |---|---|
-| Builds | ✅ run02 to run08 build |
-| Boots | ✅ run06 to run08 boot to the setup wizard (Wi-Fi on, /data encrypted); device testing in progress |
+| Builds | ✅ run02 to run09 build |
+| Boots | ✅ run06 to run09 boot to the setup wizard (Wi-Fi on, /data encrypted); device testing in progress |
 | GApps | planned: built in (MindTheGapps) for the release builds, alongside a vanilla variant |
 
-What works on run07 and run08 (run07 plus fix 11), tested on the tablet:
+What works on run07 to run09, tested on the tablet:
 
 | Area | State |
 |---|---|
 | Boot, setup wizard, launcher | ✅ boots in about 100 s |
 | Display, touch, GPU (Mali-G52) | ✅ |
 | Wi-Fi | ✅ connects, scans |
-| Bluetooth | ⚠️ phones pair; headphones connect but the sound stays on the speaker (fix 12, build 9) |
+| Bluetooth | ✅ phones pair; headphones play the sound (fix 12, run09) |
 | Wi-Fi hotspot | ✅ stays on, other devices connect (fix 8) |
 | USB tethering | ⏳ fix 8 covers it; not tested yet |
 | Cameras | ✅ both work with Aperture; stock ships Google Camera Go, so pictures look different from stock (compared in daylight next) |
@@ -91,7 +91,7 @@ Fixes so far (details in [docs/FIXES.md](docs/FIXES.md)):
 - ✅ fix 9: Bluetooth audio (A2DP, AVRCP, HFP profiles declared)
 - ❌ fix 10: "Lenovo Tab M9" as the device name (no effect, see fix 11)
 - ✅ fix 11: "Lenovo Tab M9" as the device name, corrected
-- ⏳ fix 12: Bluetooth audio through the MediaTek vendor HAL
+- ✅ fix 12: Bluetooth audio through the MediaTek vendor HAL
 - ⏳ fix 13: setup wizard welcome title no longer breaks mid-word in portrait
 <!-- fixes -->
 
