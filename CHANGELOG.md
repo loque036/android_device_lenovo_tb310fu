@@ -58,3 +58,5 @@ that fixed them.
 - fix 18: Bluetooth audio no longer goes silent when two Bluetooth audio devices connect at
   about the same time. The Bluetooth stack ignored a failed re-open of the audio channel, kept
   the device as connected and never answered the start request. Not tested yet.
+- fix 19: the GSI USB test app ("UsbDisableDebugger", a Google tool that can turn USB data
+  off) is no longer installed. Not tested yet.

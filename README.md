@@ -98,6 +98,7 @@ Fixes so far (details in [docs/FIXES.md](docs/FIXES.md)):
 - ⏳ fix 16: "Lenovo Tab M9" as the model too
 - ⏳ fix 17: no compass declared (there is none)
 - ⏳ fix 18: Bluetooth audio no longer goes silent when two audio devices connect at once
+- ⏳ fix 19: no GSI USB test app in the app drawer
 <!-- fixes -->
 
 Known issues (not fixed yet):
