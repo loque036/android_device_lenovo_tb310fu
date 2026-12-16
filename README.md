@@ -56,11 +56,11 @@ kernel is older than Android 17 expects, so the fixes so far teach the system to
 
 | | |
 |---|---|
-| Builds | ✅ run02 to run09 build |
-| Boots | ✅ run06 to run09 boot to the setup wizard (Wi-Fi on, /data encrypted); device testing in progress |
+| Builds | ✅ run02 to run11 build |
+| Boots | ✅ run06 to run11 boot to the setup wizard (Wi-Fi on, /data encrypted); device testing in progress |
 | GApps | planned: built in (MindTheGapps) for the release builds, alongside a vanilla variant |
 
-What works on run07 to run09, tested on the tablet:
+What works on run07 to run11, tested on the tablet:
 
 | Area | State |
 |---|---|
@@ -73,7 +73,7 @@ What works on run07 to run09, tested on the tablet:
 | Cameras | ✅ both work with Aperture; stock ships Google Camera Go, so pictures look different from stock (compared in daylight next) |
 | Device name | ✅ "Lenovo Tab M9" in Settings > About and as the Bluetooth name; model stays TB310FU (fix 11, run08) |
 | Sensors | ✅ accelerometer, light, orientation |
-| Audio | ✅ speaker; ⚠️ music stopped after a second (fix 14, build 10); ❌ headphone jack plays on the speaker (fix 15, build 10) |
+| Audio | ✅ speaker, music playback (fix 14), headphone jack (fix 15) |
 | Encryption | ✅ FBE + metadata encryption; SELinux enforcing |
 | USB file transfer (MTP) | ✅ the tablet offers MTP |
 | Deep sleep | ⏳ not measured yet |
@@ -92,9 +92,9 @@ Fixes so far (details in [docs/FIXES.md](docs/FIXES.md)):
 - ❌ fix 10: "Lenovo Tab M9" as the device name (no effect, see fix 11)
 - ✅ fix 11: "Lenovo Tab M9" as the device name, corrected
 - ✅ fix 12: Bluetooth audio through the MediaTek vendor HAL
-- ⏳ fix 13: setup wizard welcome title no longer breaks mid-word in portrait
-- ⏳ fix 14: MP3 playback no longer stops after a second
-- ⏳ fix 15: headphone jack detection
+- ✅ fix 13: setup wizard welcome title no longer breaks mid-word in portrait
+- ✅ fix 14: MP3 playback no longer stops after a second
+- ✅ fix 15: headphone jack detection
 <!-- fixes -->
 
 ## Repository layout

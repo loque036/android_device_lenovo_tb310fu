@@ -43,11 +43,10 @@ that fixed them.
   AOSP one the vendor audio output does not listen to. Tested in run09.
 - fix 13: the setup wizard's welcome title ("Welcome to LineageOS") no longer breaks mid-word
   in portrait. The wide welcome layout, with the title beside the buttons, is only used from
-  840dp wide (landscape). Not tested yet (build 10).
+  840dp wide (landscape). Tested in run11.
 - fix 14: MP3s play to the end. Music stopped about a second in because MediaTek's MP3
   decoder, which the vendor ranks first, runs in a vendor service that its seccomp filter kills
-  under Android 17. Android's own MP3 decoder is now ranked first. Not tested in a build yet
-  (build 10).
+  under Android 17. Android's own MP3 decoder is now ranked first. Tested in run11.
 - fix 15: wired headphones are detected. The jack is reported as an input device (ACCDET),
-  and Android now listens to it instead of a switch node the kernel does not have. Not tested
-  yet (build 10).
+  and Android now listens to it instead of a switch node the kernel does not have. Tested in
+  run11.
