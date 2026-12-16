@@ -33,6 +33,9 @@ BUILDING_LINEAGE_GSI := true
 PRODUCT_NAME := lineage_tb310fu
 PRODUCT_DEVICE := tb310fu
 PRODUCT_BRAND := Lenovo
-PRODUCT_MODEL := TB310FU
+# fix 16: the marketing name as the model, so "Lenovo Tab M9" shows everywhere Android uses
+# the model (Settings > About, USB/MTP, other devices), as on stock. The model number TB310FU
+# stays in the device name (tb310fu), the vendor props and the vendor fingerprint.
+PRODUCT_MODEL := Lenovo Tab M9
 PRODUCT_MANUFACTURER := LENOVO
 PRODUCT_CHARACTERISTICS := tablet

@@ -95,6 +95,7 @@ Fixes so far (details in [docs/FIXES.md](docs/FIXES.md)):
 - ✅ fix 13: setup wizard welcome title no longer breaks mid-word in portrait
 - ✅ fix 14: MP3 playback no longer stops after a second
 - ✅ fix 15: headphone jack detection
+- ⏳ fix 16: "Lenovo Tab M9" as the model too
 <!-- fixes -->
 
 ## Repository layout

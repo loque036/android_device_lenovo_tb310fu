@@ -50,3 +50,6 @@ that fixed them.
 - fix 15: wired headphones are detected. The jack is reported as an input device (ACCDET),
   and Android now listens to it instead of a switch node the kernel does not have. Tested in
   run11.
+- fix 16: the model is "Lenovo Tab M9" too, so the name shows everywhere (Settings > About,
+  USB, other devices), as on stock. The model number TB310FU stays in the codename and vendor
+  props. Not tested yet.
