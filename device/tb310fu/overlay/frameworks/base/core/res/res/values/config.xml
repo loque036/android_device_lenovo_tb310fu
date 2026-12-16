@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-FileCopyrightText: The LineageOS Project
+     SPDX-License-Identifier: Apache-2.0
+-->
+<resources>
+    <!-- fix 15: the headphone jack is reported by the ACCDET input device
+         (SW_HEADPHONE_INSERT / SW_MICROPHONE_INSERT), not by a switch or extcon node,
+         so WiredAccessoryManager must listen to input events. -->
+    <bool name="config_useDevInputEventForAudioJack">true</bool>
+</resources>

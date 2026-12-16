@@ -94,6 +94,7 @@ Fixes so far (details in [docs/FIXES.md](docs/FIXES.md)):
 - ✅ fix 12: Bluetooth audio through the MediaTek vendor HAL
 - ⏳ fix 13: setup wizard welcome title no longer breaks mid-word in portrait
 - ⏳ fix 14: MP3 playback no longer stops after a second
+- ⏳ fix 15: headphone jack detection
 <!-- fixes -->
 
 ## Repository layout

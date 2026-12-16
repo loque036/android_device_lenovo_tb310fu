@@ -48,3 +48,6 @@ that fixed them.
   decoder, which the vendor ranks first, runs in a vendor service that its seccomp filter kills
   under Android 17. Android's own MP3 decoder is now ranked first. Not tested in a build yet
   (build 10).
+- fix 15: wired headphones are detected. The jack is reported as an input device (ACCDET),
+  and Android now listens to it instead of a switch node the kernel does not have. Not tested
+  yet (build 10).
