@@ -69,10 +69,12 @@ What works on run07 to run11, tested on the tablet:
 | Wi-Fi | ✅ connects, scans |
 | Bluetooth | ✅ phones pair; headphones and speakers play the sound, also right after pairing (fix 12, run09, run11). Once, during a full test run, a connected headset gave no sound; not reproduced since |
 | Wi-Fi hotspot | ✅ stays on, other devices connect (fix 8) |
-| USB tethering | ⏳ fix 8 covers it; not tested yet |
-| Cameras | ✅ both work with Aperture; stock ships Google Camera Go, so pictures look different from stock (compared in daylight next) |
+| Bluetooth calls | ✅ call audio and mic over the headset, wideband (mSBC). Telegram starts calls on the speaker on this tablet; pick the headset in the call screen |
+| USB OTG | ✅ a PS4 controller works |
+| USB tethering | ✅ works (fix 8) |
+| Cameras | ✅ both work with Aperture; picture quality is fine for the hardware |
 | Device name | ✅ "Lenovo Tab M9" in Settings > About and as the Bluetooth name; model stays TB310FU (fix 11, run08) |
-| Sensors | ✅ accelerometer, light, orientation |
+| Sensors | ✅ accelerometer, light, orientation; auto-brightness missing (fix 20, next build) |
 | Audio | ✅ speaker, music playback (fix 14), headphone jack (fix 15) |
 | Encryption | ✅ FBE + metadata encryption; SELinux enforcing |
 | USB file transfer (MTP) | ✅ the tablet offers MTP |
