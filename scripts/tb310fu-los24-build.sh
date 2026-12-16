@@ -5,6 +5,8 @@ set -e
 TARGET=${TARGET:-systemimage}; VARIANT=${VARIANT:-userdebug}
 cd /src
 date -u
+# neutral build user and host in ro.build.user/host and the fingerprint (no account names)
+export BUILD_USERNAME=lineageos BUILD_HOSTNAME=builder
 # device tree: always the copy from the job folder
 mkdir -p device/lenovo
 rsync -a --delete /jobs/tb310fu/los/device/tb310fu/ device/lenovo/tb310fu/
