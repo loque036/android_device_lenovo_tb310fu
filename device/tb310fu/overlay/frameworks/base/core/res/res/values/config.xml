@@ -8,4 +8,81 @@
          (SW_HEADPHONE_INSERT / SW_MICROPHONE_INSERT), not by a switch or extcon node,
          so WiredAccessoryManager must listen to input events. -->
     <bool name="config_useDevInputEventForAudioJack">true</bool>
+
+    <!-- fix 20: brightness, from the stock product framework overlay (S000912). Stock ships
+         these on its product partition, which this build replaces, so auto-brightness was
+         missing and the brightness curve was the generic one. -->
+    <bool name="config_automatic_brightness_available">true</bool>
+
+    <!-- Ambient light (lux) thresholds and the panel brightness (nits) for each zone. -->
+    <integer-array name="config_autoBrightnessLevels">
+        <item>10</item>
+        <item>60</item>
+        <item>210</item>
+        <item>350</item>
+        <item>420</item>
+        <item>1000</item>
+    </integer-array>
+    <array name="config_autoBrightnessDisplayValuesNits">
+        <item>43</item>
+        <item>43</item>
+        <item>107</item>
+        <item>161</item>
+        <item>322</item>
+        <item>430</item>
+        <item>430</item>
+    </array>
+
+    <!-- Backlight level (0-255) to panel brightness (nits). -->
+    <integer-array name="config_screenBrightnessBacklight">
+        <item>2</item>
+        <item>15</item>
+        <item>30</item>
+        <item>45</item>
+        <item>60</item>
+        <item>75</item>
+        <item>90</item>
+        <item>105</item>
+        <item>120</item>
+        <item>135</item>
+        <item>150</item>
+        <item>165</item>
+        <item>180</item>
+        <item>195</item>
+        <item>210</item>
+        <item>225</item>
+        <item>250</item>
+        <item>255</item>
+    </integer-array>
+    <array name="config_screenBrightnessNits">
+        <item>3</item>
+        <item>23.3</item>
+        <item>47.5</item>
+        <item>71.8</item>
+        <item>96.6</item>
+        <item>121</item>
+        <item>145.4</item>
+        <item>169.8</item>
+        <item>194</item>
+        <item>220.4</item>
+        <item>244.2</item>
+        <item>268.3</item>
+        <item>291.8</item>
+        <item>315.4</item>
+        <item>338.9</item>
+        <item>362.1</item>
+        <item>385.2</item>
+        <item>430</item>
+    </array>
+
+    <item name="config_screenBrightnessSettingMinimumFloat" format="float" type="dimen">0.00393701</item>
+    <item name="config_screenBrightnessSettingMaximumFloat" format="float" type="dimen">1.0</item>
+    <item name="config_screenBrightnessSettingDefaultFloat" format="float" type="dimen">0.468504</item>
+    <item name="config_screenBrightnessDimFloat" format="float" type="dimen">0.0708661</item>
+    <item name="config_screenBrightnessDozeFloat" format="float" type="dimen">0.0708661</item>
+    <integer name="config_screenBrightnessDim">19</integer>
+    <integer name="config_screenBrightnessDoze">19</integer>
+
+    <!-- fix 20: unplugging the charger turns the screen on, as on stock. -->
+    <bool name="config_unplugTurnsOnScreen">true</bool>
 </resources>

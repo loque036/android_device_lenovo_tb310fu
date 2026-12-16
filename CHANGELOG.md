@@ -60,3 +60,5 @@ that fixed them.
   the device as connected and never answered the start request. Not tested yet.
 - fix 19: the GSI USB test app ("UsbDisableDebugger", a Google tool that can turn USB data
   off) is no longer installed. Not tested yet.
+- fix 20: auto-brightness is back, with stock's brightness curve and light zones, and unplugging
+  the charger turns the screen on, as on stock. Not tested yet.
