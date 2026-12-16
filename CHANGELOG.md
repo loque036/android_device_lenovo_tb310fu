@@ -53,3 +53,5 @@ that fixed them.
 - fix 16: the model is "Lenovo Tab M9" too, so the name shows everywhere (Settings > About,
   USB, other devices), as on stock. The model number TB310FU stays in the codename and vendor
   props. Not tested yet.
+- fix 17: the tablet no longer claims a compass. It has no magnetometer, but AOSP's generic
+  tablet feature list declared one. Not tested yet.

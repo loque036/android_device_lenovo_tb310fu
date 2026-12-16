@@ -4,4 +4,8 @@
 <permissions>
     <unavailable-feature name="android.hardware.telephony" />
     <unavailable-feature name="android.hardware.telephony.gsm" />
+    <!-- fix 17: tablet_core_hardware.xml declares a compass, but this tablet has no
+         magnetometer (stock does not declare one either). Apps that need a compass would
+         install and then find no sensor. -->
+    <unavailable-feature name="android.hardware.sensor.compass" />
 </permissions>
