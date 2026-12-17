@@ -52,13 +52,13 @@ that fixed them.
   run11.
 - fix 16: the model is "Lenovo Tab M9" too, so the name shows everywhere (Settings > About,
   USB, other devices), as on stock. The model number TB310FU stays in the codename and vendor
-  props. Not tested yet.
+  props. Tested in run13.
 - fix 17: the tablet no longer claims a compass. It has no magnetometer, but AOSP's generic
-  tablet feature list declared one. Not tested yet.
+  tablet feature list declared one. Tested in run13.
 - fix 18: Bluetooth audio no longer goes silent when two Bluetooth audio devices connect at
   about the same time. The Bluetooth stack ignored a failed re-open of the audio channel, kept
   the device as connected and never answered the start request. Not tested yet.
 - fix 19: the GSI USB test app ("UsbDisableDebugger", a Google tool that can turn USB data
-  off) is no longer installed. Not tested yet.
+  off) is no longer installed. Tested in run13.
 - fix 20: auto-brightness is back, with stock's brightness curve and light zones, and unplugging
-  the charger turns the screen on, as on stock. Not tested yet.
+  the charger turns the screen on, as on stock. Tested in run13.

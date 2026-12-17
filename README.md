@@ -56,11 +56,11 @@ kernel is older than Android 17 expects, so the fixes so far teach the system to
 
 | | |
 |---|---|
-| Builds | ✅ run02 to run11 build |
-| Boots | ✅ run06 to run11 boot to the setup wizard (Wi-Fi on, /data encrypted); device testing in progress |
+| Builds | ✅ run02 to run13 build |
+| Boots | ✅ run06 to run13 boot to the setup wizard (Wi-Fi on, /data encrypted); device testing in progress |
 | GApps | planned: built in (MindTheGapps) for the release builds, alongside a vanilla variant |
 
-What works on run07 to run11, tested on the tablet:
+What works on run07 to run13, tested on the tablet:
 
 | Area | State |
 |---|---|
@@ -73,8 +73,8 @@ What works on run07 to run11, tested on the tablet:
 | USB OTG | ✅ a PS4 controller works |
 | USB tethering | ✅ works (fix 8) |
 | Cameras | ✅ both work with Aperture; picture quality is fine for the hardware |
-| Device name | ✅ "Lenovo Tab M9" in Settings > About and as the Bluetooth name; model stays TB310FU (fix 11, run08) |
-| Sensors | ✅ accelerometer, light, orientation; auto-brightness missing (fix 20, next build) |
+| Device name | ✅ "Lenovo Tab M9" as the device name, Bluetooth name and model (fixes 11 and 16) |
+| Sensors | ✅ accelerometer, light, orientation; auto-brightness (fix 20, run13) |
 | Audio | ✅ speaker, music playback (fix 14), headphone jack (fix 15) |
 | Encryption | ✅ FBE + metadata encryption; SELinux enforcing |
 | USB file transfer (MTP) | ✅ the tablet offers MTP |
@@ -97,11 +97,11 @@ Fixes so far (details in [docs/FIXES.md](docs/FIXES.md)):
 - ✅ fix 13: setup wizard welcome title no longer breaks mid-word in portrait
 - ✅ fix 14: MP3 playback no longer stops after a second
 - ✅ fix 15: headphone jack detection
-- ⏳ fix 16: "Lenovo Tab M9" as the model too
-- ⏳ fix 17: no compass declared (there is none)
+- ✅ fix 16: "Lenovo Tab M9" as the model too
+- ✅ fix 17: no compass declared (there is none)
 - ⏳ fix 18: Bluetooth audio no longer goes silent when two audio devices connect at once
-- ⏳ fix 19: no GSI USB test app in the app drawer
-- ⏳ fix 20: auto-brightness and the stock brightness curve
+- ✅ fix 19: no GSI USB test app in the app drawer
+- ✅ fix 20: auto-brightness and the stock brightness curve
 <!-- fixes -->
 
 Known issues (not fixed yet):
