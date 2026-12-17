@@ -78,7 +78,7 @@ What works on run07 to run11, tested on the tablet:
 | Audio | ✅ speaker, music playback (fix 14), headphone jack (fix 15) |
 | Encryption | ✅ FBE + metadata encryption; SELinux enforcing |
 | USB file transfer (MTP) | ✅ the tablet offers MTP |
-| Deep sleep | ⏳ not measured yet |
+| Deep sleep | ✅ overnight idle (Wi-Fi on): 10 h screen off, deep sleep 99 %, about 0.1 % battery per hour |
 
 Fixes so far (details in [docs/FIXES.md](docs/FIXES.md)):
 
