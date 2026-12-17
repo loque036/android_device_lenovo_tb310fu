@@ -62,3 +62,4 @@ that fixed them.
   off) is no longer installed. Tested in run13.
 - fix 20: auto-brightness is back, with stock's brightness curve and light zones, and unplugging
   the charger turns the screen on, as on stock. Tested in run13.
+- fix 21: no Phone, Messages or SIM toolkit apps on this Wi-Fi only tablet. Not tested yet.

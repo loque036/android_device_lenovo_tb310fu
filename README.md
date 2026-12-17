@@ -102,6 +102,7 @@ Fixes so far (details in [docs/FIXES.md](docs/FIXES.md)):
 - ⏳ fix 18: Bluetooth audio no longer goes silent when two audio devices connect at once
 - ✅ fix 19: no GSI USB test app in the app drawer
 - ✅ fix 20: auto-brightness and the stock brightness curve
+- ⏳ fix 21: no Phone, Messages or SIM toolkit apps
 <!-- fixes -->
 
 Known issues (not fixed yet):
