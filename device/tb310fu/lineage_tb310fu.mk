@@ -39,3 +39,9 @@ PRODUCT_BRAND := Lenovo
 PRODUCT_MODEL := Lenovo Tab M9
 PRODUCT_MANUFACTURER := LENOVO
 PRODUCT_CHARACTERISTICS := tablet
+
+# GApps variant: TB310FU_GAPPS=true in the build environment adds MindTheGapps
+# (vendor/gapps, branch cinnamonbun for Android 17). The vanilla build has no Google apps.
+ifeq ($(TB310FU_GAPPS),true)
+$(call inherit-product, vendor/gapps/arm64/arm64-vendor.mk)
+endif
