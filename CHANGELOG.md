@@ -57,7 +57,7 @@ that fixed them.
   tablet feature list declared one. Tested in run13.
 - fix 18: Bluetooth audio no longer goes silent when two Bluetooth audio devices connect at
   about the same time. The Bluetooth stack ignored a failed re-open of the audio channel, kept
-  the device as connected and never answered the start request. Not tested yet.
+  the device as connected and never answered the start request. Tested in run13.
 - fix 19: the GSI USB test app ("UsbDisableDebugger", a Google tool that can turn USB data
   off) is no longer installed. Tested in run13.
 - fix 20: auto-brightness is back, with stock's brightness curve and light zones, and unplugging
