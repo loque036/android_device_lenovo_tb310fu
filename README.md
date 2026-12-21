@@ -67,7 +67,7 @@ What works on run07 to run13, tested on the tablet:
 | Boot, setup wizard, launcher | ✅ boots in about 100 s |
 | Display, touch, GPU (Mali-G52) | ✅ |
 | Wi-Fi | ✅ connects, scans |
-| Bluetooth | ✅ phones pair; headphones and speakers play the sound, also right after pairing (fix 12, run09, run11). Two devices reconnecting at once could leave the audio silent; fixed by fix 18 (run13) |
+| Bluetooth | ✅ phones pair; headphones and speakers play the sound, also right after pairing; headset buttons work (fix 12, run09, run11). Two devices reconnecting at once could leave the audio silent; fixed by fix 18 (run13) |
 | Wi-Fi hotspot | ✅ stays on, other devices connect (fix 8) |
 | Bluetooth calls | ✅ call audio and mic over the headset, wideband (mSBC). Telegram starts calls on the speaker on this tablet; pick the headset in the call screen |
 | USB OTG | ✅ a PS4 controller works |
@@ -104,12 +104,6 @@ Fixes so far (details in [docs/FIXES.md](docs/FIXES.md)):
 - ✅ fix 20: auto-brightness and the stock brightness curve
 - ⏳ fix 21: no Phone, Messages or SIM toolkit apps
 <!-- fixes -->
-
-Known issues (not fixed yet):
-
-- Wired headset buttons and the headset mic are not detected: the stock kernel's jack driver
-  reports only "headphones inserted" for the headset tested so far. Not yet compared with
-  stock or another headset.
 
 ## Repository layout
 
