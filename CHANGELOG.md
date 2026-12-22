@@ -67,3 +67,4 @@ that fixed them.
 - fix 23: double tap to wake (Settings > Display > Tap to wake), as on stock. Not tested yet.
 - fix 24: the touch controller is told the screen rotation, as on stock (edge and palm rejection in landscape). Not tested yet.
 - fix 25: five power button presses no longer start Emergency SOS; the tablet cannot call. Off on stock too. Not tested yet.
+- fix 26: landscape is the default orientation (boot animation, setup, rotation lock), with the front camera on top. Not tested yet.

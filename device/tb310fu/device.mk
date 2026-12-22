@@ -46,3 +46,9 @@ PRODUCT_COPY_FILES += \
 # fix 23: system-side init rules (double tap to wake)
 PRODUCT_COPY_FILES += \
     $(DEVICE_PATH)/init/init.tb310fu.rc:$(TARGET_COPY_OUT_SYSTEM)/etc/init/init.tb310fu.rc
+
+# fix 26: landscape by default. The panel is native portrait (800x1340); this makes 90 degrees
+# (front camera on top) the default rotation for the system and the boot animation. Touch and
+# sensors keep the panel's own orientation, unlike a faked landscape panel.
+PRODUCT_SYSTEM_PROPERTIES += \
+    ro.bootanim.set_orientation_logical_0=ORIENTATION_90
