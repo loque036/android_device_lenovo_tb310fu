@@ -90,4 +90,15 @@ public final class SysfsChargingControl extends IChargingControl.Stub {
 
     @Override
     public void setChargingLimit(ChargingLimitInfo limit) {}
+
+    // Stable AIDL interfaces need these; report the version this stub was generated from.
+    @Override
+    public int getInterfaceVersion() {
+        return IChargingControl.VERSION;
+    }
+
+    @Override
+    public String getInterfaceHash() {
+        return IChargingControl.HASH;
+    }
 }
