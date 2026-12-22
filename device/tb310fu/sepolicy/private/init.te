@@ -1,0 +1,2 @@
+# fix 23: init writes the touch driver's double tap gesture switch (init.tb310fu.rc), as on stock
+allow init sys_gesture_mode_file:file w_file_perms;

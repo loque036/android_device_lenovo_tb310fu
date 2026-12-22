@@ -1,0 +1,2 @@
+# fix 23: the touch driver's double tap gesture switch, ili_gesture_mode (same type as on stock)
+type sys_gesture_mode_file, fs_type, sysfs_type;

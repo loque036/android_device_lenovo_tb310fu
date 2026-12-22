@@ -85,4 +85,8 @@
 
     <!-- fix 20: unplugging the charger turns the screen on, as on stock. -->
     <bool name="config_unplugTurnsOnScreen">true</bool>
+
+    <!-- fix 23: double tap to wake (Settings > Display > Tap to wake). The touch driver has the
+         gesture; PowerManagerService passes the setting on through persist.sys.gesture.dclick. -->
+    <bool name="config_supportDoubleTapWake">true</bool>
 </resources>

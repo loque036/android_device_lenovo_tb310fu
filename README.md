@@ -104,6 +104,7 @@ Fixes so far (details in [docs/FIXES.md](docs/FIXES.md)):
 - ✅ fix 20: auto-brightness and the stock brightness curve
 - ⏳ fix 21: no Phone, Messages or SIM toolkit apps
 - ⏳ fix 22: battery charging control (charge limit, like stock's battery protection)
+- ⏳ fix 23: double tap to wake
 <!-- fixes -->
 
 ## Repository layout

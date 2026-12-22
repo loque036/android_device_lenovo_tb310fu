@@ -1,0 +1,7 @@
+# Lenovo Tab M9 (TB310FU): system-side init rules
+
+# fix 23: double tap to wake. PowerManagerService mirrors Settings > Display > "Tap to wake" into
+# this property (the MediaTek power HAL ignores the setting); the ILITEK touch driver turns its
+# suspend gesture on or off. Same property and node as on stock.
+on property:persist.sys.gesture.dclick=*
+    write /sys/bus/spi/devices/spi2.0/ili_gesture_mode ${persist.sys.gesture.dclick}

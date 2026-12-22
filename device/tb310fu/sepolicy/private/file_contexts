@@ -1,0 +1,2 @@
+# fix 23: the touch driver's double tap gesture switch (label as on stock)
+/sys/devices/platform/11012000\.spi2/spi_master/spi2/spi2\.0/ili_gesture_mode    u:object_r:sys_gesture_mode_file:s0

@@ -42,3 +42,7 @@ PRODUCT_PACKAGE_OVERLAYS += $(DEVICE_PATH)/overlay
 # read before /vendor/etc, so this copy replaces the vendor list.
 PRODUCT_COPY_FILES += \
     $(DEVICE_PATH)/media/media_codecs_c2.xml:$(TARGET_COPY_OUT_PRODUCT)/etc/media_codecs_c2.xml
+
+# fix 23: system-side init rules (double tap to wake)
+PRODUCT_COPY_FILES += \
+    $(DEVICE_PATH)/init/init.tb310fu.rc:$(TARGET_COPY_OUT_SYSTEM)/etc/init/init.tb310fu.rc
