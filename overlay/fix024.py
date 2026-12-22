@@ -8,8 +8,8 @@
 # init.project.rc, which is still on the tablet, writes it to
 # /sys/bus/spi/devices/spi2.0/panel_direction. LineageOS never sets the property, so the touch
 # firmware always assumes portrait.
-# Fix: DisplayRotation sets the property for the built-in display when it is created (rotation
-# 0) and whenever its rotation changes.
+# Fix: DisplayRotation sets the property for the built-in display when it is created (its
+# starting rotation, which is the default rotation) and whenever its rotation changes.
 import sys
 
 MARK = "tb310fu fix024"
@@ -19,9 +19,9 @@ if MARK in s:
     print("(024): already"); sys.exit(0)
 
 edits = [
-    ("        isDefaultDisplay = displayContent.isDefaultDisplay;\n",
-     "        isDefaultDisplay = displayContent.isDefaultDisplay;\n"
-     "        sendRotationToTouchPanel(Surface.ROTATION_0); // %s\n" % MARK),
+    ("        mRotation = defaultRotation;\n",
+     "        mRotation = defaultRotation;\n"
+     "        sendRotationToTouchPanel(mRotation); // %s\n" % MARK),
     ("        mRotation = rotation;\n\n"
      "        mDisplayContent.applyFixedRotationForNonTopVisibleActivityIfNeeded();\n",
      "        mRotation = rotation;\n"
