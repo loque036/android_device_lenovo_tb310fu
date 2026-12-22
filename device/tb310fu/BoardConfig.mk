@@ -26,3 +26,7 @@ TARGET_SCREEN_DENSITY := 200
 
 # fix 11: product props whose values contain spaces
 TARGET_PRODUCT_PROP += $(DEVICE_PATH)/product.prop
+
+# fix 22: SELinux rule for Charging control (system_server reaches the kernel charge protection
+# switch); platform policy only, the stock vendor policy already allows the write itself
+SYSTEM_EXT_PRIVATE_SEPOLICY_DIRS += $(DEVICE_PATH)/sepolicy/private

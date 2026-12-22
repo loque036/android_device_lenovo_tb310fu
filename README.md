@@ -103,6 +103,7 @@ Fixes so far (details in [docs/FIXES.md](docs/FIXES.md)):
 - ✅ fix 19: no GSI USB test app in the app drawer
 - ✅ fix 20: auto-brightness and the stock brightness curve
 - ⏳ fix 21: no Phone, Messages or SIM toolkit apps
+- ⏳ fix 22: battery charging control (charge limit, like stock's battery protection)
 <!-- fixes -->
 
 ## Repository layout

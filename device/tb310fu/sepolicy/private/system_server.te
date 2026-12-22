@@ -1,0 +1,5 @@
+# fix 22: Charging control writes the kernel charge protection switch,
+# /sys/devices/platform/battery/battery_protected (sysfs_batteryprotection; the stock vendor policy
+# already allows system_server to read and write it). Reaching it needs search on its folder,
+# /sys/devices/platform/battery, which the vendor labels sysfs_batteryinfo.
+allow system_server sysfs_batteryinfo:dir search;
