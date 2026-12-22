@@ -89,4 +89,8 @@
     <!-- fix 23: double tap to wake (Settings > Display > Tap to wake). The touch driver has the
          gesture; PowerManagerService passes the setting on through persist.sys.gesture.dclick. -->
     <bool name="config_supportDoubleTapWake">true</bool>
+
+    <!-- fix 25: no Emergency SOS gesture (five power presses start an emergency call): this
+         Wi-Fi only tablet cannot call. Off on stock too. -->
+    <bool name="config_emergencyGestureEnabled">false</bool>
 </resources>

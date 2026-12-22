@@ -66,3 +66,4 @@ that fixed them.
 - fix 22: Settings > Battery > Charging control works: a charge limit (60 to 100 %) and the Auto and Custom schedules, through Lenovo's kernel charge protection switch. Not tested yet.
 - fix 23: double tap to wake (Settings > Display > Tap to wake), as on stock. Not tested yet.
 - fix 24: the touch controller is told the screen rotation, as on stock (edge and palm rejection in landscape). Not tested yet.
+- fix 25: five power button presses no longer start Emergency SOS; the tablet cannot call. Off on stock too. Not tested yet.
