@@ -105,6 +105,7 @@ Fixes so far (details in [docs/FIXES.md](docs/FIXES.md)):
 - ⏳ fix 21: no Phone, Messages or SIM toolkit apps
 - ⏳ fix 22: battery charging control (charge limit, like stock's battery protection)
 - ⏳ fix 23: double tap to wake
+- ⏳ fix 24: the touchscreen knows the screen rotation, as on stock
 <!-- fixes -->
 
 ## Repository layout
