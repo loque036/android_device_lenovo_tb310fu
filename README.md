@@ -108,6 +108,7 @@ Fixes so far (details in [docs/FIXES.md](docs/FIXES.md)):
 - ✅ fix 24: the touchscreen knows the screen rotation, as on stock
 - ✅ fix 25: no Emergency SOS gesture (no calls on this tablet)
 - ✅ fix 26: landscape by default
+- ⏳ fix 27: right battery capacity in Battery information
 <!-- fixes -->
 
 ## Repository layout
