@@ -4,21 +4,19 @@
 # What was wrong: LineageOS's Charging control needs the vendor.lineage.health HAL, which a
 # system-only build cannot add (it would live on the stock vendor partition). Without it the
 # feature is hidden ("Lineage Health HAL not found"), so the tablet always charges to 100 %.
-# The stock Lenovo kernel has its own charge protection switch,
-# /sys/devices/platform/battery/battery_protected. Tested from OrangeFox: writing 1 logs
-# "charger_bpt_cap_check batt_protect_mode=1, bpt_status=1, stop charging" and the battery goes
-# to Discharging; writing 0 starts charging again. On stock, Lenovo's code in system_server uses
-# it, and the stock vendor SELinux policy allows system_server to write it.
 #
 # Fix:
 #  1. lineage-sdk: when no HAL is declared, ChargingControlController uses SysfsChargingControl
-#     (overlay/fix022/), an in-process IChargingControl that toggles that switch (TOGGLE mode).
-#  2. ueventd.rc: the switch is root:root 0664; give it to system so system_server can write it.
-#  3. LineageParts: the charge limit slider starts at 60 % instead of 70 %. The kernel's own
-#     protection band tops out around 60 %, so lower limits would not hold.
-#  4. lineage-sdk: the settings store only accepted limits of 70-100, so saving a lower one from the
+#     (overlay/fix022/), an in-process IChargingControl that toggles MediaTek's charging switch,
+#     /proc/mtk_battery_cmd/current_cmd (TOGGLE mode). Tested from OrangeFox: "0 1" takes the
+#     battery current to about 0 with USB power and data still up, "0 0" charges again.
+#     The first version (build 14) used Lenovo's battery_protected; in Android that one also cut
+#     USB data until the cable was replugged (see SysfsChargingControl.java).
+#  2. LineageParts: the charge limit slider starts at 60 % instead of 70 %.
+#  3. lineage-sdk: the settings store only accepted limits of 70-100, so saving a lower one from the
 #     slider threw IllegalArgumentException and closed the page (build 14). Accept 60-100.
-#  The SELinux rule for the folder is in the device tree (sepolicy/private/system_server.te).
+#  The switch's owner and SELinux rules are in the device tree (init/init.tb310fu.rc,
+#  sepolicy/private).
 import os, shutil, sys
 
 MARK = "tb310fu fix022"
@@ -36,6 +34,13 @@ def patch(path, old, new, check):
     open(path, "w").write(s.replace(old, new))
     done.append(os.path.basename(path))
 
+def cleanup(path, old, new):
+    # undo or update what the build 14 version of this script left in the tree
+    s = open(path).read()
+    if old in s:
+        open(path, "w").write(s.replace(old, new))
+        done.append(os.path.basename(path) + " (old version)")
+
 H = SRC + "/lineage-sdk/lineage/lib/main/java/org/lineageos/platform/internal/health/"
 
 # 1a. the fallback class
@@ -46,12 +51,15 @@ if not os.path.exists(dst) or open(dst).read() != open(src).read():
     done.append("SysfsChargingControl.java")
 
 # 1b. use it when the HAL is missing
+cleanup(H + "ChargingControlController.java",
+        "        // kernel charge protection switch (SysfsChargingControl)\n",
+        "        // kernel's charging switch (SysfsChargingControl)\n")
 patch(H + "ChargingControlController.java",
       "        mChargingControl = IChargingControl.Stub.asInterface(\n"
       "                ServiceManager.waitForDeclaredService(\n"
       "                        IChargingControl.DESCRIPTOR + \"/default\"));\n",
       "        // %s: no Lineage Health HAL on this system-only build, so fall back to the\n"
-      "        // kernel charge protection switch (SysfsChargingControl)\n"
+      "        // kernel's charging switch (SysfsChargingControl)\n"
       "        IChargingControl chargingControl = IChargingControl.Stub.asInterface(\n"
       "                ServiceManager.waitForDeclaredService(\n"
       "                        IChargingControl.DESCRIPTOR + \"/default\"));\n"
@@ -61,24 +69,20 @@ patch(H + "ChargingControlController.java",
       "        mChargingControl = chargingControl;\n" % MARK,
       MARK)
 
-# 2. ueventd: owner of the switch
-U = SRC + "/system/core/rootdir/ueventd.rc"
-s = open(U).read()
-if MARK not in s:
-    if not s.endswith("\n"):
-        s += "\n"
-    s += ("\n# %s: Lenovo kernel charge protection switch, written by system_server\n"
-          "/sys/devices/platform/battery battery_protected 0664 system system\n" % MARK)
-    open(U, "w").write(s)
-    done.append("ueventd.rc")
+cleanup(SRC + "/system/core/rootdir/ueventd.rc",
+        "\n# %s: Lenovo kernel charge protection switch, written by system_server\n"
+        "/sys/devices/platform/battery battery_protected 0664 system system\n" % MARK, "")
 
-# 3. charge limit slider from 60 %
-patch(SRC + "/packages/apps/LineageParts/src/org/lineageos/lineageparts/health/ChargingLimitPreference.java",
+# 2. charge limit slider from 60 %
+P = SRC + "/packages/apps/LineageParts/src/org/lineageos/lineageparts/health/ChargingLimitPreference.java"
+cleanup(P, "(60); // %s: the kernel protection band tops out at 60 %%\n" % MARK,
+        "(60); // %s\n" % MARK)
+patch(P,
       "        mSlider.setValueFrom(70);\n",
-      "        mSlider.setValueFrom(60); // %s: the kernel protection band tops out at 60 %%\n" % MARK,
+      "        mSlider.setValueFrom(60); // %s\n" % MARK,
       MARK)
 
-# 4. let the settings store accept what the slider offers
+# 3. let the settings store accept what the slider offers
 patch(SRC + "/lineage-sdk/sdk/src/java/lineageos/providers/LineageSettings.java",
       "        public static final Validator CHARGING_CONTROL_LIMIT_VALIDATOR =\n"
       "                new InclusiveIntegerRangeValidator(70, 100);\n",

@@ -5,3 +5,9 @@
 # suspend gesture on or off. Same property and node as on stock.
 on property:persist.sys.gesture.dclick=*
     write /sys/bus/spi/devices/spi2.0/ili_gesture_mode ${persist.sys.gesture.dclick}
+
+# fix 22: MediaTek's charging switch, written by system_server for Settings > Battery >
+# "Charging control"
+on early-boot
+    chown system system /proc/mtk_battery_cmd/current_cmd
+    chmod 0660 /proc/mtk_battery_cmd/current_cmd

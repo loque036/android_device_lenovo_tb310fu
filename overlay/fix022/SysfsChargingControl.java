@@ -4,13 +4,15 @@
  * tb310fu fix022: charging control without a Lineage Health HAL.
  *
  * This system-only build cannot add the vendor.lineage.health HAL (it would have to live on the
- * stock vendor partition, with vendor SELinux rules). The stock Lenovo kernel has its own charge
- * protection switch instead, /sys/devices/platform/battery/battery_protected: writing 1 makes the
- * charger stop (charger_bpt_cap_check: "batt_protect_mode=1, bpt_status=1, stop charging"),
- * writing 0 lets it charge again. On stock, Lenovo's code in system_server drives it, and the
- * stock vendor SELinux policy lets system_server write it (sysfs_batteryprotection).
+ * stock vendor partition, with vendor SELinux rules). The MediaTek charger driver has its own
+ * switch instead, /proc/mtk_battery_cmd/current_cmd ("<current unlimited> <stop charging>"):
+ * "0 1" stops charging and "0 0" lets it charge again. The tablet keeps running from USB power.
  *
- * This class gives ChargingControlController that switch as an in-process IChargingControl with
+ * Do not use Lenovo's /sys/devices/platform/battery/battery_protected for this. In Android it also
+ * puts the charger chip in high impedance mode; the driver then takes the cable for a new one and
+ * repeats charger type detection on D+/D- in a tight loop, which cuts USB data until a replug.
+ *
+ * This class gives ChargingControlController the switch as an in-process IChargingControl with
  * the TOGGLE mode, so LineageOS's Charging control (Settings > Battery) works: Limit, Auto and
  * Custom schedule are all done by the framework toggling charging on and off.
  */
@@ -22,17 +24,18 @@ import vendor.lineage.health.ChargingControlSupportedMode;
 import vendor.lineage.health.ChargingLimitInfo;
 import vendor.lineage.health.IChargingControl;
 
+import java.io.BufferedReader;
 import java.io.File;
 import java.io.FileOutputStream;
+import java.io.FileReader;
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;
-import java.nio.file.Files;
 
 public final class SysfsChargingControl extends IChargingControl.Stub {
     private static final String TAG = "SysfsChargingControl";
-    private static final String PATH = "/sys/devices/platform/battery/battery_protected";
-    private static final String CHARGING_ENABLED = "0";
-    private static final String CHARGING_DISABLED = "1";
+    private static final String PATH = "/proc/mtk_battery_cmd/current_cmd";
+    private static final String CHARGING_ENABLED = "0 0";
+    private static final String CHARGING_DISABLED = "0 1";
 
     /** The switch, or null when this kernel has none (or it is not writable). */
     static IChargingControl create() {
@@ -49,10 +52,9 @@ public final class SysfsChargingControl extends IChargingControl.Stub {
 
     @Override
     public boolean getChargingEnabled() {
-        try {
-            String v = new String(Files.readAllBytes(new File(PATH).toPath()),
-                    StandardCharsets.US_ASCII).trim();
-            return !CHARGING_DISABLED.equals(v);
+        try (BufferedReader in = new BufferedReader(new FileReader(PATH))) {
+            String v = in.readLine();
+            return v == null || !v.trim().endsWith(" 1");
         } catch (IOException e) {
             Log.e(TAG, "Failed to read " + PATH, e);
             return true;

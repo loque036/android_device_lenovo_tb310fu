@@ -1,0 +1,2 @@
+# fix 22: MediaTek's charging switch (unlabeled on stock)
+genfscon proc /mtk_battery_cmd/current_cmd u:object_r:proc_battery_cmd:s0

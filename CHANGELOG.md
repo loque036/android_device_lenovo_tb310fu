@@ -63,7 +63,7 @@ that fixed them.
 - fix 20: auto-brightness is back, with stock's brightness curve and light zones, and unplugging
   the charger turns the screen on, as on stock. Tested in run13.
 - fix 21: no Phone, Messages or SIM toolkit apps on this Wi-Fi only tablet. Checked in run14.
-- fix 22: Settings > Battery > Charging control works: a charge limit (60 to 100 %) and the Auto and Custom schedules, through Lenovo's kernel charge protection switch. Limits below 70 % closed the page in run14; fixed for the next build.
+- fix 22: Settings > Battery > Charging control works: a charge limit (60 to 100 %) and the Auto and Custom schedules, through the MediaTek kernel charging switch. In run14 it used Lenovo's battery_protected switch, which also cut USB data until a replug, and limits below 70 % closed the page; both fixed for the next build.
 - fix 23: double tap to wake (Settings > Display > Tap to wake), as on stock. Checked in run14.
 - fix 24: the touch controller is told the screen rotation, as on stock (edge and palm rejection in landscape). Checked in run14.
 - fix 25: five power button presses no longer start Emergency SOS; the tablet cannot call. Off on stock too. Checked in run14.

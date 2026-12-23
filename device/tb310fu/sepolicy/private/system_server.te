@@ -1,5 +1,2 @@
-# fix 22: Charging control writes the kernel charge protection switch,
-# /sys/devices/platform/battery/battery_protected (sysfs_batteryprotection; the stock vendor policy
-# already allows system_server to read and write it). Reaching it needs search on its folder,
-# /sys/devices/platform/battery, which the vendor labels sysfs_batteryinfo.
-allow system_server sysfs_batteryinfo:dir search;
+# fix 22: Charging control writes MediaTek's charging switch, /proc/mtk_battery_cmd/current_cmd
+allow system_server proc_battery_cmd:file rw_file_perms;
