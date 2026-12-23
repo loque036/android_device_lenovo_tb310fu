@@ -1,2 +1,4 @@
 # fix 22: Charging control writes MediaTek's charging switch, /proc/mtk_battery_cmd/current_cmd
 allow system_server proc_battery_cmd:file rw_file_perms;
+# fix 28: reads the charger chip's registers and restores its input voltage limit
+allow system_server sysfs_charger_regs:file rw_file_perms;

@@ -109,6 +109,7 @@ Fixes so far (details in [docs/FIXES.md](docs/FIXES.md)):
 - ✅ fix 25: no Emergency SOS gesture (no calls on this tablet)
 - ✅ fix 26: landscape by default
 - ⏳ fix 27: right battery capacity in Battery information
+- ⏳ fix 28: USB cable not detected at some boots, recovered without a replug
 <!-- fixes -->
 
 ## Repository layout

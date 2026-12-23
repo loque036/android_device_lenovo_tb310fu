@@ -69,3 +69,4 @@ that fixed them.
 - fix 25: five power button presses no longer start Emergency SOS; the tablet cannot call. Off on stock too. Checked in run14.
 - fix 26: landscape is the default orientation (boot animation, setup, rotation lock), with the front camera on top. Boot animation checked in run14; the fresh install default is not tested yet.
 - fix 27: Battery information shows the right design capacity (5100 mAh, was 510), and no made-up maximum capacity (was 1000 %). Not tested yet.
+- fix 28: a USB cable that is not detected at boot (no charging, no PC connection until a replug) is now recovered automatically. Not tested yet.

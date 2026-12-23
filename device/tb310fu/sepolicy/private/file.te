@@ -2,3 +2,5 @@
 type sys_gesture_mode_file, fs_type, sysfs_type;
 # fix 22: MediaTek's charging switch, /proc/mtk_battery_cmd/current_cmd
 type proc_battery_cmd, fs_type, proc_type;
+# fix 28: the charger chip's register nodes (unlabeled on stock)
+type sysfs_charger_regs, fs_type, sysfs_type;

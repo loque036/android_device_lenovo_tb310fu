@@ -2,3 +2,5 @@
 allow init sys_gesture_mode_file:file w_file_perms;
 # fix 22: init gives MediaTek's charging switch to system (init.tb310fu.rc)
 allow init proc_battery_cmd:file { getattr setattr };
+# fix 28: init gives the charger chip's register nodes to system (init.tb310fu.rc)
+allow init sysfs_charger_regs:file { getattr setattr };

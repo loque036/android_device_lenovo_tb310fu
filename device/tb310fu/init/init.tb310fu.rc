@@ -11,3 +11,8 @@ on property:persist.sys.gesture.dclick=*
 on early-boot
     chown system system /proc/mtk_battery_cmd/current_cmd
     chmod 0660 /proc/mtk_battery_cmd/current_cmd
+
+# fix 28: charger chip registers, used by system_server when USB power is not accepted
+on early-boot
+    chown system system /sys/devices/platform/11016000.i2c5/i2c-5/5-006a/dump
+    chown system system /sys/devices/platform/11016000.i2c5/i2c-5/5-006a/reg

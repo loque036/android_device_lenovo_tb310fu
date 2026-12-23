@@ -1,2 +1,4 @@
 # fix 23: the touch driver's double tap gesture switch (label as on stock)
 /sys/devices/platform/11012000\.spi2/spi_master/spi2/spi2\.0/ili_gesture_mode    u:object_r:sys_gesture_mode_file:s0
+# fix 28: the charger chip's register nodes
+/sys/devices/platform/11016000\.i2c5/i2c-5/5-006a/(dump|reg)    u:object_r:sysfs_charger_regs:s0
