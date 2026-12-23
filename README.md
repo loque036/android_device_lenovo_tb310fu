@@ -102,12 +102,12 @@ Fixes so far (details in [docs/FIXES.md](docs/FIXES.md)):
 - ✅ fix 18: Bluetooth audio no longer goes silent when two audio devices connect at once
 - ✅ fix 19: no GSI USB test app in the app drawer
 - ✅ fix 20: auto-brightness and the stock brightness curve
-- ⏳ fix 21: no Phone, Messages or SIM toolkit apps
+- ✅ fix 21: no Phone, Messages or SIM toolkit apps
 - ⏳ fix 22: battery charging control (charge limit, like stock's battery protection)
-- ⏳ fix 23: double tap to wake
-- ⏳ fix 24: the touchscreen knows the screen rotation, as on stock
-- ⏳ fix 25: no Emergency SOS gesture (no calls on this tablet)
-- ⏳ fix 26: landscape by default
+- ✅ fix 23: double tap to wake
+- ✅ fix 24: the touchscreen knows the screen rotation, as on stock
+- ✅ fix 25: no Emergency SOS gesture (no calls on this tablet)
+- ✅ fix 26: landscape by default
 <!-- fixes -->
 
 ## Repository layout
