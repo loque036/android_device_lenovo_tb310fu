@@ -16,6 +16,8 @@
 #  2. ueventd.rc: the switch is root:root 0664; give it to system so system_server can write it.
 #  3. LineageParts: the charge limit slider starts at 60 % instead of 70 %. The kernel's own
 #     protection band tops out around 60 %, so lower limits would not hold.
+#  4. lineage-sdk: the settings store only accepted limits of 70-100, so saving a lower one from the
+#     slider threw IllegalArgumentException and closed the page (build 14). Accept 60-100.
 #  The SELinux rule for the folder is in the device tree (sepolicy/private/system_server.te).
 import os, shutil, sys
 
@@ -74,6 +76,14 @@ if MARK not in s:
 patch(SRC + "/packages/apps/LineageParts/src/org/lineageos/lineageparts/health/ChargingLimitPreference.java",
       "        mSlider.setValueFrom(70);\n",
       "        mSlider.setValueFrom(60); // %s: the kernel protection band tops out at 60 %%\n" % MARK,
+      MARK)
+
+# 4. let the settings store accept what the slider offers
+patch(SRC + "/lineage-sdk/sdk/src/java/lineageos/providers/LineageSettings.java",
+      "        public static final Validator CHARGING_CONTROL_LIMIT_VALIDATOR =\n"
+      "                new InclusiveIntegerRangeValidator(70, 100);\n",
+      "        public static final Validator CHARGING_CONTROL_LIMIT_VALIDATOR =\n"
+      "                new InclusiveIntegerRangeValidator(60, 100); // %s\n" % MARK,
       MARK)
 
 print("(022): " + (", ".join(done) + " patched" if done else "already"))
