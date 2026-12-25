@@ -35,9 +35,13 @@ PRODUCT_DEVICE := tb310fu
 PRODUCT_BRAND := Lenovo
 # fix 16: the marketing name as the model, so "Lenovo Tab M9" shows everywhere Android uses
 # the model (Settings > About, USB/MTP, other devices), as on stock. The model number TB310FU
-# stays in the device name (tb310fu), the vendor props and the vendor fingerprint.
+# stays in the device name (fix 29), the vendor props and the vendor fingerprint.
 PRODUCT_MODEL := Lenovo Tab M9
 PRODUCT_MANUFACTURER := LENOVO
+# fix 29: ro.product.device in capitals, as on stock. The stock TEE only loads some of its programs,
+# among them the one that installs the Widevine L1 key, when this name is on the list of models in
+# vendor/thh/ta/isee_model.json, which has "TB310FU". ro.lineage.device stays tb310fu.
+PRODUCT_BUILD_PROP_OVERRIDES += DeviceName=TB310FU
 PRODUCT_CHARACTERISTICS := tablet
 
 # GApps variant: TB310FU_GAPPS=true in the build environment adds MindTheGapps

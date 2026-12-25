@@ -70,3 +70,4 @@ that fixed them.
 - fix 26: landscape is the default orientation (boot animation, setup, rotation lock), with the front camera on top. Boot animation checked in run14; the fresh install default is not tested yet.
 - fix 27: Battery information shows the right design capacity (5100 mAh, was 510), and no made-up maximum capacity (was 1000 %). Tested in run16.
 - fix 28: a USB cable that is not detected at boot (no charging, no PC connection until a replug) is now recovered automatically. Tested in run16.
+- fix 29: Widevine L1 (was L3), by reporting the device name as TB310FU like stock, so the stock TEE installs the factory Widevine key. Tested by hand on run16, not built yet. HD in streaming apps also depends on each app.
