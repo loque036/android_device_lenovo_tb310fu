@@ -103,12 +103,12 @@ Fixes so far (details in [docs/FIXES.md](docs/FIXES.md)):
 - ✅ fix 19: no GSI USB test app in the app drawer
 - ✅ fix 20: auto-brightness and the stock brightness curve
 - ✅ fix 21: no Phone, Messages or SIM toolkit apps
-- ⏳ fix 22: battery charging control (charge limit, like stock's battery protection)
+- ✅ fix 22: battery charging control (charge limit, like stock's battery protection)
 - ✅ fix 23: double tap to wake
 - ✅ fix 24: the touchscreen knows the screen rotation, as on stock
 - ✅ fix 25: no Emergency SOS gesture (no calls on this tablet)
 - ✅ fix 26: landscape by default
-- ⏳ fix 27: right battery capacity in Battery information
+- ✅ fix 27: right battery capacity in Battery information
 - ✅ fix 28: USB cable not detected at some boots, recovered without a replug
 <!-- fixes -->
 
