@@ -111,7 +111,7 @@ Fixes so far (details in [docs/FIXES.md](docs/FIXES.md)):
 - ✅ fix 27: right battery capacity in Battery information
 - ✅ fix 28: USB cable not detected at some boots, recovered without a replug
 - ✅ fix 29: Widevine L1
-- ⏳ fix 30: Google Play services in the GApps variant (no erofs in the kernel); offline setup tested, Google sign-in not yet
+- ✅ fix 30: Google Play services in the GApps variant (no erofs in the kernel); offline setup and Google sign-in tested
 <!-- fixes -->
 
 ## Repository layout

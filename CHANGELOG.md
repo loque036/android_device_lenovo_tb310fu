@@ -71,4 +71,4 @@ that fixed them.
 - fix 27: Battery information shows the right design capacity (5100 mAh, was 510), and no made-up maximum capacity (was 1000 %). Tested in run16.
 - fix 28: a USB cable that is not detected at boot (no charging, no PC connection until a replug) is now recovered automatically. Tested in run16.
 - fix 29: Widevine L1 (was L3), by reporting the device name as TB310FU like stock, so the stock TEE installs the factory Widevine key. Tested in run18. HD in streaming apps also depends on each app.
-- fix 30 (GApps variant): Google Play services is installed as a normal app. MindTheGapps ships it in an erofs APEX, which the kernel cannot mount, so the Google setup got stuck after the PIN page or at "Getting your tablet ready...". Offline setup tested in run18; signing in to Google is not tested yet.
+- fix 30 (GApps variant): Google Play services is installed as a normal app. MindTheGapps ships it in an erofs APEX, which the kernel cannot mount, so the Google setup got stuck after the PIN page or at "Getting your tablet ready...". Offline setup and signing in to Google both tested in run18.
