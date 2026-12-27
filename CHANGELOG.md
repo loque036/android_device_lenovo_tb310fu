@@ -4,7 +4,9 @@ Every LineageOS build that boots on the tablet (Lenovo Tab M9, TB310FU), newest 
 numbers are the build runs (run01, run02, ...); runs that did not boot are listed under the build
 that fixed them.
 
-## Unreleased
+## 2026-12-26 build18 (vanilla: run17, GApps: run18)
+
+First release: LineageOS 24.0 (Android 17), security patch 2026-12-01.
 
 - First device tree: system-only `lineage_tb310fu` on the GSI base, Wi-Fi only tablet config,
   tablet features, telephony feature hidden, mt6768 CPU tuning, density 200.
@@ -29,10 +31,10 @@ that fixed them.
   wizard.
 - fix 8: processes started with posix_spawn and POSIX_SPAWN_CLOEXEC_DEFAULT work on kernels
   without close_range, so tethering starts dnsmasq and the Wi-Fi hotspot stays on. Tested in
-  run07 (hotspot; USB tethering not tested yet).
+  run07 (hotspot) and later by hand (USB tethering).
 - fix 9: the Bluetooth audio profiles (A2DP, AVRCP, HFP) and the other stock profiles are
   declared, so Bluetooth headphones and speakers can connect. Tested in run07: the profiles
-  start; connecting headphones still needs a hands-on test.
+  start. Sound over Bluetooth also needed fix 12.
 - fix 10: the default device name (Settings > About, Bluetooth name) is "Lenovo Tab M9". The
   model number stays TB310FU. Had no effect in run07, see fix 11.
 - fix 11: corrects fix 10. The name overlay is now built into the product partition (it was

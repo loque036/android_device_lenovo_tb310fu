@@ -1,13 +1,13 @@
-# LineageOS 24.2 for the Lenovo Tab M9 (TB310FU)
+# LineageOS 24.0 for the Lenovo Tab M9 (TB310FU)
 
-![LineageOS](https://img.shields.io/badge/LineageOS-24.2_(Android_17)-167C80)
-![Status](https://img.shields.io/badge/status-in_development-orange)
-![Latest build](https://img.shields.io/badge/latest_build-none_yet-lightgrey)
+![LineageOS](https://img.shields.io/badge/LineageOS-24.0_(Android_17)-167C80)
+![Status](https://img.shields.io/badge/status-working-brightgreen)
+[![Latest build](https://img.shields.io/badge/latest_build-2026--12--26_build18-blue)](https://github.com/loque036/android_device_lenovo_tb310fu/releases/tag/los-24.0-20261226-build18)
 ![License](https://img.shields.io/badge/license-Apache_2.0-blue)
 
-Unofficial **LineageOS 24.2** (Android 17) for the **Lenovo Tab M9, Wi-Fi (TB310FU, board
+Unofficial **LineageOS 24.0** (Android 17) for the **Lenovo Tab M9, Wi-Fi (TB310FU, board
 `t6100a_wifi`, MediaTek MT8786 / mt6768)**, built as a real tablet ROM: Wi-Fi only, tablet
-features, portrait, density 200.
+features, landscape by default, density 200.
 
 The recovery is OrangeFox, from the companion repository
 [android_device_lenovo_tb310fu-ofox](https://github.com/loque036/android_device_lenovo_tb310fu-ofox).
@@ -51,36 +51,39 @@ as tested, and going back only takes reflashing a system image.
 
 ## Status
 
-Bring-up in progress: the system image builds, and each boot gets further. The stock 4.19
-kernel is older than Android 17 expects, so the fixes so far teach the system to live with it.
-
-| | |
-|---|---|
-| Builds | ✅ run02 to run13 build |
-| Boots | ✅ run06 to run13 boot to the setup wizard (Wi-Fi on, /data encrypted); device testing in progress |
-| GApps | planned: built in (MindTheGapps) for the release builds, alongside a vanilla variant |
-
-What works on run07 to run13, tested on the tablet:
+Working, and tested on the tablet. **build18** (2026-12-26) comes in two variants made from the same
+source: **vanilla** and **GApps** (MindTheGapps built in). The GApps variant went through the full
+hands-on test. The vanilla image itself has not been flashed yet; it differs only in leaving out the
+Google apps (and fix 30, which only concerns them), and earlier vanilla builds were tested on the
+tablet throughout.
 
 | Area | State |
 |---|---|
 | Boot, setup wizard, launcher | ✅ boots in about 100 s |
-| Display, touch, GPU (Mali-G52) | ✅ |
+| Google setup (GApps variant) | ✅ offline setup, Google sign-in and account sync |
+| Display, touch, GPU (Mali-G52) | ✅ landscape by default, double tap to wake |
 | Wi-Fi | ✅ connects, scans |
 | Bluetooth | ✅ phones pair; headphones and speakers play the sound, also right after pairing; headset buttons work (fix 12, run09, run11). Two devices reconnecting at once could leave the audio silent; fixed by fix 18 (run13) |
-| Wi-Fi hotspot | ✅ stays on, other devices connect (fix 8) |
 | Bluetooth calls | ✅ call audio and mic over the headset, wideband (mSBC). Telegram starts calls on the speaker on this tablet; pick the headset in the call screen |
-| USB OTG | ✅ a PS4 controller works |
-| USB tethering | ✅ works (fix 8) |
+| Wi-Fi hotspot, USB tethering | ✅ (fix 8) |
+| GPS | ✅ outdoors: about 30 s for a cold start, about 1 s warm |
+| USB | ✅ file transfer (MTP), OTG (a PS4 controller works) |
 | Cameras | ✅ both work with Aperture; picture quality is fine for the hardware |
-| Device name | ✅ "Lenovo Tab M9" as the device name, Bluetooth name and model (fixes 11 and 16) |
-| Sensors | ✅ accelerometer, light, orientation; auto-brightness (fix 20, run13) |
+| Sensors | ✅ accelerometer, light, orientation; auto-brightness (fix 20) |
 | Audio | ✅ speaker, music playback (fix 14), headphone jack (fix 15) |
-| Encryption | ✅ FBE + metadata encryption; SELinux enforcing |
-| USB file transfer (MTP) | ✅ the tablet offers MTP |
+| DRM video | ✅ Widevine L1 (fix 29), 1080p test clips play; 4K ones do not |
+| Encryption and screen lock | ✅ FBE + metadata encryption, SELinux enforcing; a PIN works, and OrangeFox asks for it and decrypts |
+| Charging | ✅ charge limit and schedules in Settings > Battery (fix 22) |
+| Device name | ✅ "Lenovo Tab M9" as the device name, Bluetooth name and model (fixes 11 and 16) |
 | Deep sleep | ✅ overnight idle (Wi-Fi on): 10 h screen off, deep sleep 99 %, about 0.1 % battery per hour |
+| Screen casting | not tested yet |
 
-Fixes so far (details in [docs/FIXES.md](docs/FIXES.md)):
+Good to know:
+
+- Play Integrity only passes the basic level, so some banking apps and games may refuse to run.
+- The battery's real maximum capacity is not shown, because the stock kernel does not measure it.
+
+Fixes (details in [docs/FIXES.md](docs/FIXES.md)):
 
 - ✅ fix 1: APEX bootstrap (no erofs in the kernel)
 - ✅ fix 2: cgroup setup (no blkio in the kernel)
@@ -125,7 +128,8 @@ Fixes so far (details in [docs/FIXES.md](docs/FIXES.md)):
 
 ## Building
 
-In a `lineage-24.2` checkout, with the local manifest synced:
+In a `lineage-24.0` checkout, with the local manifest synced (LineageOS's `lineage-24.2` manifest
+branch, which these builds were synced from, was the same commit in December 2026):
 
 ```bash
 mkdir -p device/lenovo && cp -r <this repo>/device/tb310fu device/lenovo/tb310fu
@@ -134,17 +138,63 @@ breakfast tb310fu userdebug
 m systemimage
 ```
 
+- **GApps variant:** clone [MindTheGapps](https://gitlab.com/MindTheGapps/vendor_gapps) (branch
+  `cinnamonbun`, with its Git LFS files) to `vendor/gapps` and build with `TB310FU_GAPPS=true`.
+- **Signing:** without anything else the build uses the public AOSP test keys. Put your own keys
+  in `vendor/lineage-priv/keys/` with a `keys.mk` that sets
+  `PRODUCT_DEFAULT_DEV_CERTIFICATE := vendor/lineage-priv/keys/releasekey` (LineageOS picks it up).
+  The released builds are signed with the maintainer's own keys, which are not published.
+- Run `m installclean` when switching between the vanilla and GApps variants.
+
 The scripts in `scripts/` do the same inside a container, with the tree at `/src` and this
 repository at `/jobs/tb310fu/los`.
 
 ## Flashing
 
-Not ready yet. The steps will be written here once a build has been tested on the tablet.
+**What you need**
+
+- A TB310FU with an **unlocked bootloader** and the **stock Android 12 vendor** (tested with
+  Lenovo's `S000909` firmware; the ROM only replaces the system image).
+- **OrangeFox** for the TB310FU on the boot partition, from
+  [android_device_lenovo_tb310fu-ofox](https://github.com/loque036/android_device_lenovo_tb310fu-ofox)
+  (its README shows how to install it).
+- **Verified boot turned off** on `vbmeta`, as for any GSI: `fastboot --disable-verity
+  --disable-verification flash vbmeta vbmeta.img` with the `vbmeta.img` from Lenovo's firmware.
+  The test tablet already had this from earlier GSIs, so this step was not retested here.
+- A PC with `adb` and bash (Linux, macOS, or Git Bash on Windows), and a USB cable that carries
+  data.
+- A `system.img` (vanilla or GApps), built as described above. Images are not attached to the
+  releases.
+
+**Steps**
+
+1. Back up anything you want to keep. Coming from another ROM, or switching between vanilla and
+   GApps, needs a data wipe.
+2. Boot into OrangeFox and check that `adb devices` shows the tablet as `recovery`.
+3. Run:
+   ```bash
+   bash scripts/flash-system-orangefox.sh system.img --wipe
+   ```
+   Leave out `--wipe` only to update the same variant of this ROM. The script writes the image
+   to the system partition of the active slot in checked 128 MiB pieces, verifies the whole
+   partition, erases userdata if asked, and reboots. No other partition is written.
+4. The first boot takes about 2 minutes, then the setup wizard starts.
+
+The system partition must be at least as big as the image (the script checks). Lenovo's stock
+system partition is 2.75 GB: enough for the vanilla build (about 2.4 GB) but not for the GApps
+build (about 3.2 GB). To make it bigger, flash the image once from **fastbootd**, which resizes
+the partition: flash Lenovo's stock boot image, `fastboot reboot fastboot`, then
+`fastboot flash system system.img` and `fastboot -w`, then put OrangeFox back on boot. This is
+the usual way to install a GSI on this tablet, but it was not tested with this ROM.
+
+**Going back to stock:** flash Lenovo's firmware with Lenovo's tools. The ROM never touches the
+vendor, boot or MediaTek partitions.
 
 ## Credits
 
 - The LineageOS Project and AOSP
 - Lenovo and MediaTek for the stock vendor
+- MindTheGapps
 - The OrangeFox Recovery Project
 
 ## License

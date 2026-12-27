@@ -1,5 +1,5 @@
 #!/bin/bash
-# tb310fu: build the LineageOS 24.2 system image in /src (run inside rom-build:tb310fu-los24)
+# tb310fu: build the LineageOS 24.0 system image in /src (run inside rom-build:tb310fu-los24)
 #   env: TARGET (default systemimage), VARIANT (default userdebug),
 #        TB310FU_GAPPS=true for the GApps variant (needs vendor/gapps)
 set -e
